@@ -1,0 +1,60 @@
+{
+  "name": "claudeql",
+  "version": "0.24.0",
+  "private": true,
+  "description": "See what each Claude Code agent costs your team, and ask it what it did.",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "ai-agents",
+    "coding-agents",
+    "usage",
+    "cost",
+    "tokens",
+    "analytics",
+    "mcp",
+    "self-hosted"
+  ],
+  "homepage": "https://claudeql.com",
+  "bugs": "https://github.com/razi2001/claudeql/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/razi2001/claudeql.git"
+  },
+  "license": "MIT",
+  "author": "ClaudeQL contributors",
+  "type": "module",
+  "bin": {
+    "claudeql": "local/cli.mjs"
+  },
+  "files": [
+    "local",
+    "server",
+    "web",
+    "plugin/lib",
+    "plugin/scripts/connect.mjs",
+    "plugin/scripts/usage.mjs",
+    "docs/THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node server/index.mjs --dev",
+    "owner-link": "node server/owner-link.mjs",
+    "demo": "node scripts/demo-data.mjs --serve",
+    "live": "node demo/server.mjs",
+    "pictures": "node scripts/pictures.mjs",
+    "photos": "node scripts/photos.mjs",
+    "proof": "node scripts/proof.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node scripts/check.mjs && node scripts/public-copy.mjs --check --without-names",
+    "format": "npx --yes prettier@3.10.3 --write \"{demo,local,plugin,scripts,server,test,web}/**/*.{js,mjs}\""
+  },
+  "prettier": {
+    "printWidth": 120,
+    "singleQuote": true,
+    "objectWrap": "collapse"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
