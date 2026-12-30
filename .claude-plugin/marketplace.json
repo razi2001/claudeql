@@ -1,0 +1,15 @@
+{
+  "name": "claudeql",
+  "description": "See what each Claude Code agent costs your team, and ask it what it did.",
+  "owner": {
+    "name": "ClaudeQL"
+  },
+  "plugins": [
+    {
+      "name": "claudeql",
+      "source": "./plugin",
+      "description": "See what each of your Claude Code agents costs, on this computer. Nothing is sent until you connect a team.",
+      "homepage": "https://claudeql.com"
+    }
+  ]
+}
