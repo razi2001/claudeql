@@ -1,5 +1,6 @@
 // Any week of the past, and the weeks side by side: week= on every address that takes days (server/access.mjs), /api/app/weeks
 // (server/weeks.mjs), and which computers are new (server/computers.mjs). The rule under test: a week says what it said on its Sunday night.
+import './london.mjs';
 import { test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

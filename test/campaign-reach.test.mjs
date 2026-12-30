@@ -1,5 +1,6 @@
 // Why a question has few answers or none: how many tasks fitted it, how often it was asked and answered (GET /api/app/campaigns/:id), and the words for
 // that (web/campaign-words.mjs askWords). Through the real routes, as the plugin sends its tasks.
+import './london.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer, client, signUp } from './helpers.mjs';

@@ -255,7 +255,7 @@ test('no session yet: the page waits, and the first one shows by itself', async 
   assert.match(emptyState({ connected: true }, true), /Waiting for your first session.*It shows here by itself\./);
   addSession(path.join(home, '.claude', 'projects', 'shop'), home, 0);
   await until(async () => !(await b.json('/local/status')).empty, 'the first session');
-  assert.ok((await costOf(b)) > 0);
+  await until(async () => (await costOf(b)) > 0, 'its cost, which the page asks for again once all of it is in');
 });
 
 test('a large history: its last days are there first and are said to be that, and each reading is one change', async () => {

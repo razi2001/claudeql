@@ -12,8 +12,8 @@ const readme = read('README.md');
 const pkg = JSON.parse(read('package.json'));
 const LINE = 'See what each Claude Code agent costs your team, and ask it what it did.';
 
-test('it opens with the name, the one line, what an agent is, three doors, the picture, what it shows, what its dollars are, and the film', () => {
-  const [name, line, agent, doors, picture, shows, dollars, film] = readme.split(/\n\n/);
+test('it opens with the name, the one line, what an agent is, three doors, the picture, what it shows, what its dollars are, a command to try it, and the film', () => {
+  const [name, line, agent, doors, picture, shows, dollars, tryIt, command, type, film] = readme.split(/\n\n/);
   assert.equal(name, '# ClaudeQL');
   assert.equal(line, `**${LINE}**`);
   assert.equal(pkg.description, LINE);
@@ -43,6 +43,10 @@ test('it opens with the name, the one line, what an agent is, three doors, the p
     /^Costs are \[estimated\]\(docs\/[^)]+\) at Anthropic's list prices\.<br>\n\*\*On a subscription\*\* you don't pay these dollars\. They show which agents use up your limits\.$/,
   );
   assert.match(read('docs/how-it-works.md'), /## Estimated or reported[\s\S]*list price/);
+  // Whoever likes the picture wants to see their own: one command, near the top, and what it asks of them.
+  assert.match(tryIt, /no account, nothing is sent:$/);
+  assert.match(command, /^```sh\nclaude plugin install claudeql --marketplace \S+\n```$/);
+  assert.match(type, /`\/claudeql` in a new session\.$/);
   // GitHub plays a film only from an address of its own, alone in its paragraph. The comment holds the place until there is one.
   assert.match(film, /^(<!-- film -->|https:\/\/github\.com\/user-attachments\/assets\/[\w-]+)$/);
 });
@@ -186,6 +190,6 @@ test('it stays short', () => {
     .replace(/\]\([^)]*\)|<[^>]+>|&nbsp;|[#*`|\[\]·]|---/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length;
-  // 370 until it also had to say what connecting sends and which versions the plugin needs.
-  assert.ok(words <= 395, `${words} words`);
+  // 370 until it also had to say what connecting sends, which versions the plugin needs, and how to try it, near the top.
+  assert.ok(words <= 420, `${words} words`);
 });

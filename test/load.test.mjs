@@ -1,6 +1,7 @@
 // Two hundred people at once: what keeps a small server from running out of time and memory.
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { keptAnswers } from '../server/kept.mjs';
@@ -108,8 +109,29 @@ test('what all requests hold in memory has a limit: who comes then sends again l
       )
       .then((r) => r.status);
   assert.equal(await send(200000), 200);
-  const many = await Promise.all(Array.from({ length: 12 }, () => send(200000)));
-  assert.deepEqual([...new Set(many)].sort(), [200, 503], 'two of them do not fit: some are told so, none fails');
+  // One stands half sent, so the server holds 200,000 of it for as long as the test wants: a second does not fit.
+  const text = JSON.stringify({
+    machine: 'm',
+    from: new Date().toISOString().slice(0, 10),
+    rows: [],
+    more: 'x'.repeat(250000),
+  });
+  const slow = http.request(`${origin}/api/v1/usage`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'content-length': text.length, authorization: `Bearer ${token}` },
+  });
+  const ended = new Promise((done, failed) =>
+    slow.on('response', (r) => done(r.resume().statusCode)).on('error', failed),
+  );
+  slow.write(text.slice(0, 200000));
+  let second = 200;
+  for (let i = 0; i < 200 && second === 200; i++) {
+    second = await send(200000); // fits until the first part of the other is there
+    if (second === 200) await new Promise((r) => setTimeout(r, 10));
+  }
+  assert.equal(second, 503, 'two of them do not fit: who comes second is told so');
+  slow.end(text.slice(200000));
+  assert.equal(await ended, 200, 'and the first is taken');
   assert.equal(await send(400000), 503, 'nor does one that is larger than all may be');
   assert.equal(await send(200000), 200, 'what was refused is not counted any more');
   assert.equal((await sara.get('/api/auth/state')).status, 200);

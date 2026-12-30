@@ -1,4 +1,5 @@
 // Bug bash, the pages of the app: what a campaign's form saves, what a question counts as, and the words of each page.
+import './london.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setAside, putBack, goneOf, soundsBad, soundsKind, guessTone, paceWords, PRESETS } from '../web/presets.mjs';

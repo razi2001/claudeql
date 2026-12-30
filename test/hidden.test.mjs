@@ -253,6 +253,9 @@ test('no address says who turned questions off, with names shown or hidden', asy
     const { sara, adam, john } = co;
     const filled = parts(co, await talk(co));
     const addresses = co.app.addresses.filter(([method]) => method === 'GET').flatMap(([, at]) => written(at, filled));
+    // Both machines were not seen yet, so each is seen after the start, however slow this computer is.
+    for (const p of [sara, john])
+      co.db.run('UPDATE connections SET last_used_at = NULL, plugin_at = NULL WHERE user_id = ?', p.id);
     const start = now();
     for (const p of [sara, john]) await p.agent.get('/api/v1/runs');
     const read = async () => {

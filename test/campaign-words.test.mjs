@@ -1,4 +1,5 @@
 // Where a campaign stands, who answered it and when, and what its note says (web/campaign-words.mjs, web/campaign-note.mjs): counts, dates, no verdict on a person.
+import './london.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

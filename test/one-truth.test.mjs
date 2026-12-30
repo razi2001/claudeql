@@ -1,6 +1,7 @@
 // One thing, one figure, one word. What a sum is, how it moved and because of what is asked in every place that says it: the note, the dot of the
 // graph, the row of a list, the page of the thing, Team, Do next, the price question and the picture to share. For the companies ClaudeQL has to be
 // right about, in every period one can stand on. It fails when two places disagree.
+import './london.mjs';
 import { test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';

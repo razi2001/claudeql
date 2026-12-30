@@ -1,6 +1,6 @@
 # Spend less on Claude Code
 
-How a team finds in twenty minutes what to cut first, with [ClaudeQL](../README.md) or without it.
+How a team finds in twenty minutes what to cut first, with [ClaudeQL](../README.md) or without it. The agent for $1,214 is from a made-up company.
 
 **Begin with these three**
 

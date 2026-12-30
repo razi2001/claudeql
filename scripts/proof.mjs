@@ -220,7 +220,8 @@ try {
   let stop, ticket;
   for (let i = 1; !ticket && i <= 3; i += 1) {
     const id = `00000000-0000-4000-8000-00000000000${i}`;
-    fs.rmSync(path.join(home, '.claudeql'), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // In a folder of its own: what the plugin sends in the background may still write in the one from before.
+    env.CLAUDEQL_HOME = path.join(home, `.claudeql-${i}`);
     requests.length = 0;
     stop = { hook_event_name: 'Stop', session_id: id, transcript_path: write(id), cwd: work, stop_hook_active: false };
     const held = JSON.parse((await run('hook.mjs', cfg, JSON.stringify(stop))) || '{}');

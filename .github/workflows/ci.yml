@@ -109,12 +109,13 @@ jobs:
           docker compose down
           docker compose up --wait --wait-timeout 90
           docker compose exec -T claudeql test -s /data/claudeql.db
-      # The address ends in a slash, as one copied from a browser does.
+      # The address ends in a slash, as one copied from a browser does. On GitHub's computers something else has port 443, so it is 8443 here.
       - name: It answers over https, as on a server
         run: |
           echo CLAUDEQL_ORIGIN=https://localhost/ > .env
+          printf 'services:\n  https:\n    ports: !override ["127.0.0.1:8443:443"]\n' > docker-compose.override.yml
           docker compose --profile https up --wait --wait-timeout 90
-          curl --fail --silent --show-error --insecure --retry 20 --retry-delay 2 --retry-all-errors https://localhost/api/auth/state
+          curl --fail --silent --show-error --insecure --retry 20 --retry-delay 2 --retry-all-errors https://localhost:8443/api/auth/state
           docker compose logs claudeql | grep --fixed-strings 'https://localhost/#/join/'
       - name: The same image shows the live demo
         run: |

@@ -1,0 +1,6 @@
+data/
+node_modules/
+.env
+
+# The cloud copy of the plugin holds a token: never in git.
+plugin/cloud.json

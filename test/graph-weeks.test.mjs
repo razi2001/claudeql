@@ -1,5 +1,6 @@
 // The graph shows what changed: on the made-up company of the demo, on Friday 25 December 2026. What it cost before is solid, what came on
 // top a ring round it, on one scale for 30 days and for every week, and nothing but sizes and amounts moves with time.
+import './london.mjs';
 import { test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
