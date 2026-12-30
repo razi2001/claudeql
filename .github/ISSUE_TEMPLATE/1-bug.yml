@@ -1,0 +1,46 @@
+name: Bug
+description: Something does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Leave out tokens, private project names and other people's names.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The app in the browser
+        - The plugin in Claude Code
+        - "/claudeql, on my own computer"
+        - A server I run
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Your system, and what applies of the plugin (type /plugin in Claude Code), Node, the browser and the commit.
+      placeholder: macOS, ClaudeQL 0.24.0, Node 24, Firefox
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Error text or a screenshot

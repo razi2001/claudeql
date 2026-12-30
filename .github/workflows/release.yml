@@ -1,0 +1,67 @@
+# A tag such as v0.2.0 makes the npm package. The plugin needs no release: Claude Code installs it from this repository.
+# Nothing is published, until the owner does all of this:
+#   1. takes "private": true out of package.json
+#   2. adds the secret NPM_TOKEN to an environment named "npm" (and, better, asks for an approval there)
+#   3. sets the repository variable NPM_PUBLISH to "on"
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: The tag is the version in package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "v$version" ]; then echo "The tag is $TAG, package.json says $version."; exit 1; fi
+      - run: npm run check
+      - run: npm test
+      - name: Pack for npm
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm"
+          npm pack --pack-destination "$RUNNER_TEMP/npm"
+          npm install --prefix "$RUNNER_TEMP/try" "$RUNNER_TEMP"/npm/*.tgz
+          "$RUNNER_TEMP/try/node_modules/.bin/claudeql" --version
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+
+  publish:
+    name: Publish to npm
+    needs: build
+    if: vars.NPM_PUBLISH == 'on' && github.repository == 'razi2001/claudeql'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write # signs where the package was built
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+          path: package
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - run: npm publish package/*.tgz --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

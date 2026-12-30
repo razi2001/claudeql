@@ -1,0 +1,20 @@
+name: Idea
+description: Something ClaudeQL should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to know or do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data
+      options:
+        - label: It needs the plugin to send something it does not send today

@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Tests, ${{ matrix.os }}, Node ${{ matrix.node }}${{ matrix.tz && format(', {0}', matrix.tz) || '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30 # ends what hangs: with three cores the tests take several times as long as on a laptop
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ["22", "24"]
+        include:
+          # The oldest Node that the server runs on (server/db.mjs). A team's computer needs less: package.json has that.
+          - os: ubuntu-latest
+            node: "22.13.0"
+          # The first place on earth where a new day starts: finds dates that only work near London.
+          - os: ubuntu-latest
+            node: "24.x"
+            tz: Pacific/Kiritimati
+    env:
+      TZ: ${{ matrix.tz || 'UTC' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  # The plugin and the connect command run on the computers of a team, which can have an older Node than the server.
+  oldest:
+    name: Tests, the plugin on Node 18.17
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "18.17.0"
+      - run: echo "PLUGIN_NODE=$(command -v node)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm test
+
+  check:
+    name: Syntax and private data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm run check
+      - name: The JavaScript is laid out as npm run format does it
+        run: npm run format && git diff --exit-code
+
+  package:
+    name: npm package installs and runs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - run: npm install --prefix "$RUNNER_TEMP/try" "$RUNNER_TEMP"/claudeql-*.tgz
+      - run: '"$RUNNER_TEMP/try/node_modules/.bin/claudeql" --version'
+
+  image:
+    name: Container builds and answers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker compose up --build --wait --wait-timeout 90
+      - run: curl --fail --silent --show-error http://localhost:4330/api/auth/state
+      - name: Its log and its own command give a link to sign in
+        run: |
+          docker compose logs claudeql | grep --fixed-strings 'http://localhost:4330/#/join/'
+          docker compose exec -T claudeql npm run owner-link | grep --fixed-strings 'http://localhost:4330/#/join/'
+      - name: The data outlives the container
+        run: |
+          docker compose exec -T claudeql test -s /data/claudeql.db
+          docker compose down
+          docker compose up --wait --wait-timeout 90
+          docker compose exec -T claudeql test -s /data/claudeql.db
+      # The address ends in a slash, as one copied from a browser does.
+      - name: It answers over https, as on a server
+        run: |
+          echo CLAUDEQL_ORIGIN=https://localhost/ > .env
+          docker compose --profile https up --wait --wait-timeout 90
+          curl --fail --silent --show-error --insecure --retry 20 --retry-delay 2 --retry-all-errors https://localhost/api/auth/state
+          docker compose logs claudeql | grep --fixed-strings 'https://localhost/#/join/'
+      - name: The same image shows the live demo
+        run: |
+          docker run --detach --name live --memory 512m --publish 127.0.0.1:4350:4330 "$(docker compose images --quiet claudeql)" node demo/server.mjs
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors http://localhost:4350/api/demo/ok
+      - if: always()
+        run: docker compose --profile https logs; docker compose --profile https down --volumes

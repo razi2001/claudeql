@@ -1,0 +1,6 @@
+# A question has no form: it goes into an empty issue.
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/razi2001/claudeql/security/advisories/new
+    about: Report it in private, not in an issue.

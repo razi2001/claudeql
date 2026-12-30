@@ -1,0 +1,47 @@
+name: Wrong number
+description: A cost, a count or a change is not what it should be.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cost is an estimate at the list prices in `server/prices.mjs`, unless Claude Code's telemetry is on. On a subscription it is not what you pay.
+
+        This issue is public. Do not paste a transcript: counts and model names are enough.
+  - type: textarea
+    id: number
+    attributes:
+      label: Which number, and where?
+      description: The page, the thing, the period, and any filter.
+      placeholder: "Home, project \"api\", last 7 days: $42"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it be, and how do you know?
+      description: Another tool, a bill, or your own count. Say how it counts, if you know.
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Models used
+      placeholder: claude-opus-5-6, claude-haiku-5-5
+  - type: dropdown
+    id: telemetry
+    attributes:
+      label: Is Claude Code's telemetry sent to ClaudeQL?
+      options:
+        - "Yes"
+        - "No"
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The plugin (type /plugin in Claude Code), your system and your time zone.
+    validations:
+      required: true
