@@ -1,0 +1,10 @@
+{
+  "name": "claudeql",
+  "version": "0.24.0",
+  "description": "See what each of your Claude Code agents costs, on this computer. Nothing is sent until you connect a team.",
+  "homepage": "https://claudeql.com",
+  "license": "MIT",
+  "author": {
+    "name": "ClaudeQL"
+  }
+}
