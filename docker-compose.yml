@@ -1,0 +1,42 @@
+# ClaudeQL in a container: docker compose up, then open the link it prints.
+# For a team, on a server: docs/run-it-yourself.md. Settings are lines of a file named .env next to this one.
+services:
+  claudeql:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT:-4330}
+      CLAUDEQL_OWNER_COMMAND: docker compose exec claudeql npm run owner-link
+    env_file:
+      - path: .env
+        required: false
+    # This computer only. Everybody else comes in through https.
+    ports:
+      - "127.0.0.1:${PORT:-4330}:${PORT:-4330}"
+    volumes:
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+
+  # Only with docker compose --profile https up: it gets the certificate for the address in CLAUDEQL_ORIGIN, and renews it.
+  https:
+    image: caddy:2
+    profiles: [https]
+    restart: unless-stopped
+    environment:
+      ADDRESS: ${CLAUDEQL_ORIGIN:-localhost}
+    # %/ takes the slash off the end of an address copied from a browser. Caddy does not start with it.
+    command: sh -c 'exec caddy reverse-proxy --from "$${ADDRESS%/}" --to claudeql:${PORT:-4330}'
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - certificates:/data
+
+volumes:
+  data:
+  certificates:

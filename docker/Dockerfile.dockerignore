@@ -1,0 +1,10 @@
+# Nothing goes into the image but what the Dockerfile copies. The builder finds this list by its name: the Dockerfile's, then .dockerignore.
+*
+!package.json
+!server
+!web
+!plugin
+!demo
+!scripts/demo-data.mjs
+# The cloud copy of the plugin holds a token.
+plugin/cloud.json
