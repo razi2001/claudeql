@@ -1,0 +1,168 @@
+/* The frame (web/frame.mjs, web/ask.mjs, the bar of web/surfaces.mjs): the tree, the middle, the note, and the
+   graph's stage behind all three. Only .content scrolls. The tree's rows are in tree.css, the note's in note.css. */
+.layout { position: relative; display: block; height: 100vh; height: 100dvh; overflow: hidden; background: var(--bg); }
+.stage { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+body.graphed .stage { visibility: visible; }
+
+/* ---------- the tree's panel ---------- */
+#side { position: absolute; inset: 0 auto 0 0; z-index: 20; display: flex; flex-direction: column; width: var(--tree-w); border-right: 1px solid var(--line); background: var(--side); transition: transform .18s cubic-bezier(.3, 0, .2, 1), visibility .18s; }
+.sd-h { display: flex; flex: none; align-items: center; gap: 2px; height: var(--bar-h); padding: 0 8px 0 16px; }
+.sd-w { flex: 1; min-width: 0; color: var(--strong); font-weight: 600; }
+.sd-t { flex: 1; min-height: 0; overflow: hidden auto; padding: 4px 8px 16px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.sd-f { display: flex; flex: none; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--line); }
+#setup-slot { flex: none; padding: 0 8px 8px; } #setup-slot:empty { display: none; }
+/* a small button that is only an icon */
+.ib { position: relative; display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--faint); cursor: pointer; transition: background-color .12s, color .12s; }
+.ib:hover { background: var(--hover); color: var(--ink); } .ib[aria-current] { background: var(--press); color: var(--strong); }
+.ib .i { width: 16px; height: 16px; }
+.sd-f .acct { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sd-f .acct-btn { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.sd-f .acct-btn:hover, .sd-f .acct.open .acct-btn { background: var(--hover); color: var(--ink); }
+.sd-f .acct-btn .av { width: 20px; height: 20px; font-size: .625rem; }
+.sd-f .acct-btn > .acct-name { display: block; min-width: 0; }
+.sd-f .acct .dl-pop { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; width: 230px; }
+
+/* ---------- the middle ---------- */
+.deck { position: absolute; inset: 0 0 0 var(--tree-w); display: flex; flex-direction: column; min-width: 0; pointer-events: none; }
+.deck > * { pointer-events: auto; }
+.content { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+body:not(.graphed) .content { background: var(--bg); scrollbar-gutter: stable; }
+body.noted .content, body.noted .askl { margin-right: var(--note-w); }
+.content > main { max-width: 1080px; margin: 0 auto; padding: 0 32px 72px; }
+.content > main:has(> .lq-head) { padding-top: 0; }
+#menu { position: absolute; top: 8px; left: 10px; z-index: 12; visibility: hidden; }
+/* over the graph only the bar takes the pointer: the rest is the drawing's */
+body.graphed .content { overflow: hidden; pointer-events: none; }
+body.graphed .content :is(.gp-bar, .gp-in > *) { pointer-events: auto; }
+@media (min-width: 901px) {
+  body.nav-shut #side { transform: translateX(-100%); visibility: hidden; }
+  body.nav-shut .deck { left: 0; }
+  body.nav-shut #menu { visibility: visible; }
+  body.nav-shut .lq-bar { padding-left: 46px; }
+}
+.nav-scrim { display: none; }
+
+/* ---------- the bar, and what stands under it on a page ---------- */
+.lq-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; height: var(--bar-h); padding: 0 12px 0 10px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.content > main:not(.fill) > .lq-head > .lq-bar { width: var(--mid, 100%); }
+.lq-back { color: var(--muted); }
+.lq-path { display: flex; flex: 1; align-items: center; gap: 0; min-width: 0; }
+.lq-path nav { flex: 0 9 auto; min-width: 0; }
+.lq-path ol { display: flex; align-items: center; min-width: 0; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.lq-path li { display: flex; flex: 0 1 auto; align-items: center; min-width: 0; } .lq-path li::after { content: '/'; margin: 0 1px; color: var(--line-3); }
+.lq-path li a { display: block; min-width: 0; max-width: 180px; padding: 4px 6px; border-radius: var(--r-s); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lq-path li a:hover { background: var(--hover); color: var(--ink); }
+.lq-path h1 { flex: 0 1 auto; min-width: 0; margin: 0; padding: 0 6px; overflow: hidden; color: var(--strong); font-size: var(--fs-base); font-weight: 600; letter-spacing: 0; line-height: 1.75rem; text-overflow: ellipsis; white-space: nowrap; outline: none; }
+.lq-path nav ~ h1 { max-width: max(50%, min(66%, 100% - 9.5rem)); } /* however long it is, the crumbs before it can still be read */
+.lq-path h1 .title-in { width: auto; max-width: 100%; height: 28px; margin: 0; padding: 0 4px; font: inherit; }
+.lq-lead { display: inline-flex; flex: none; align-items: center; margin-left: 6px; } .lq-lead .av { width: 20px; height: 20px; font-size: .625rem; }
+.lq-state { display: inline-flex; flex: none; align-items: center; gap: 8px; margin-left: 4px; }
+.lq-tools { display: flex; flex: none; align-items: center; gap: 2px; }
+.lq-tools .btn { height: 28px; padding: 0 10px; border-color: transparent; background: none; box-shadow: none; color: var(--muted); font-weight: 450; }
+.lq-tools .btn:hover { background: var(--hover); color: var(--ink); } .lq-tools .btn.on { background: var(--press); color: var(--strong); }
+.lq-tools .btn.primary { margin-left: 6px; background: var(--acc-solid); color: var(--on-acc); font-weight: 550; } .lq-tools .btn.primary:hover { background: var(--acc-solid-hover); color: var(--on-acc); }
+@container middle (max-width: 860px) { .lq-tools .btn.ghost.small > .i + span { display: none; } .lq-tools .btn.ghost.small:has(> .i + span) { width: 28px; padding: 0; justify-content: center; } } /* the icon alone; its title says the rest */
+.lq-tools .fbar { display: flex; align-items: center; margin: 0; } .lq-tools .fb-btn { height: 28px; border-color: transparent; background: none; box-shadow: none; color: var(--muted); font-weight: 450; }
+.lq-tools .fb-menu { left: auto; right: 0; } /* it opens over the page, never under the note */
+.lq-tools .fb-btn:hover { background: var(--hover); color: var(--ink); }
+/* the sum of a page and under it how it moved, as on Details (.xi-sum in explore.css) */
+.lq-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 24px; font-size: var(--fs-md); line-height: 20px; font-variant-numeric: tabular-nums; }
+.lq-num { flex: 1 0 100%; color: var(--strong); font-size: var(--fs-3xl); font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.lq-num small { color: var(--muted); font-size: var(--fs-lg); font-weight: 400; letter-spacing: 0; line-height: 1; }
+.lq-chg { color: var(--strong); font-weight: 500; }
+.lq-was { color: var(--muted); }
+.lq-side { margin-left: auto; align-self: center; }
+.lq-says { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--muted); line-height: 1.25rem; }
+.lq-bar + .lq-says { margin-top: 24px; }
+.lq-bar + .lq-fig:not(:has(.lq-num)) { margin-top: 12px; } main:not(.fill) > .lq-head > .lq-bar + .lq-fig:last-child:not(:has(.lq-num)) { margin-bottom: 0; }
+.lq-says p { margin: 0; } .lq-says .stale-pill { flex: none; }
+.lq-says a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; } .lq-says a:hover { text-decoration-color: currentColor; }
+/* on a page the bar goes from edge to edge of the middle, while the content keeps its column */
+/* The bar stays while the page scrolls: the head is no box of its own, or it would take the bar away with it. */
+main:not(.fill) > .lq-head { display: contents; }
+main:not(.fill) > .lq-head > .lq-bar { margin: 0 calc(50% - var(--col, 50%)); }
+.content > main:not(.fill):has(> .lq-head) { max-width: none; padding-inline: max(32px, calc(50% - 540px)); }
+.content > main:not(.fill) > .lq-head > .lq-bar { width: auto; margin-inline: min(-32px, calc(540px - 50cqw)); }
+main:not(.fill) > .lq-head > :last-child:last-child { margin-bottom: 24px; }
+.content { container: middle / inline-size; }
+
+/* the lenses */
+.lq-show { flex: none; } .lq-opts { display: flex; gap: 2px; }
+.lq-opt { display: flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--r-s); color: var(--muted); white-space: nowrap; }
+a.lq-opt:hover { background: var(--hover); color: var(--ink); } .lq-opt.on { background: var(--press); color: var(--strong); }
+.lq-opt[aria-disabled] { color: var(--ghost); cursor: not-allowed; }
+.lq-pick { display: none; height: 28px; max-width: 118px; padding: 0 20px 0 4px; border: 0; border-radius: var(--r-s); background: var(--arrow) no-repeat right 3px center / 14px; color: var(--muted); font: inherit; field-sizing: content; }
+@container middle (max-width: 640px) { .lq-opts { display: none; } .lq-pick { display: block; } }
+.lq-alone { display: none; }
+@container middle (max-width: 560px) { .lq-path nav, .lq-with { display: none; } .lq-path nav ~ h1 { max-width: none; } .lq-alone { display: inline; } }
+@container middle (min-width: 561px) { .lq-path nav ~ h1 { flex-shrink: 0; } } /* the crumbs give way first: a short title is never "L…" */
+
+/* ---------- the Claude line ---------- */
+.askl { flex: none; position: relative; z-index: 6; padding: 10px 20px 16px; }
+.askl[hidden] { display: none; }
+body:not(.graphed) .askl { background: var(--bg); }
+body:not(.graphed) .askl::before { content: ''; position: absolute; inset: auto 14px 100% 0; height: 28px; background: var(--bg); -webkit-mask: linear-gradient(to top, #000, transparent); mask: linear-gradient(to top, #000, transparent); pointer-events: none; } /* a page goes on under it, it does not end there */
+body.graphed .askl { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; } body.graphed .askl-in { pointer-events: auto; }
+.askl-in { position: relative; width: min(560px, 100%); margin: 0 auto; }
+.askl-chips { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; padding: 4px; border-radius: var(--r-l); background: var(--raise); box-shadow: var(--pop); visibility: hidden; opacity: 0; transition: opacity .12s; }
+.askl.live .askl-chips { visibility: visible; opacity: 1; } .askl .askl-chips:empty { display: none; } .askl.live .askl-panel:not([hidden]) ~ .askl-chips { visibility: hidden; opacity: 0; }
+.askl-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding: 0 10px; border-radius: var(--r-s); color: var(--ink); }
+.askl-chip:is(:hover, :focus-visible) { background: var(--hover); }
+.askl-out { flex: none; width: 11px; height: 11px; color: var(--faint); }
+.askl-line { display: flex; align-items: center; gap: 10px; height: 40px; margin: 0; padding: 0 5px 0 13px; border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--panel); transition: border-color .12s; }
+.askl-line:hover { border-color: var(--line-3); } .askl-line:focus-within { border-color: var(--acc); }
+.askl-mark { flex: none; width: 14px; height: 14px; color: var(--acc); }
+.askl-line input { flex: 1; min-width: 0; width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-overflow: ellipsis; outline: none; box-shadow: none; }
+.askl-line input:is(:focus, :focus-visible) { border: 0; box-shadow: none; outline: none; }
+.askl-line input::placeholder { color: var(--faint); opacity: 1; }
+.askl-go { position: relative; flex: none; height: 28px; padding: 0 10px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.askl-go:hover { background: var(--hover); color: var(--ink); } .askl.live .askl-go { background: var(--acc-solid); color: var(--on-acc); }
+.askl-panel { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 2; padding: 4px; border-radius: var(--r-l); background: var(--raise); box-shadow: var(--pop); }
+.askl-panel[hidden] { display: none; }
+.askl-o { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 2px 10px; border-radius: var(--r-s); cursor: pointer; }
+.askl-o[aria-selected="true"] { background: var(--hover); }
+.askl-o b { min-width: 0; font-weight: 450; } .askl-o small { margin-left: auto; color: var(--faint); font-size: var(--fs-sm); white-space: nowrap; }
+.askl-dot { flex: none; width: 7px; height: 7px; margin: 0 3.5px; border-radius: 50%; background: var(--muted); }
+
+/* ---------- a message ---------- */
+body:not(.onb) .toast { bottom: 72px; }
+@media (min-width: 901px) { body:not(.nav-shut, .onb):has(.deck) .toast { left: calc(50% + var(--tree-w) / 2); } }
+/* On a phone the note is at the foot: said there, it would cover the switch one has just used. */
+@media (max-width: 900px) { body.graphed:not(.onb) .toast { top: calc(var(--bar-h) + 12px); bottom: auto; } }
+
+/* ---------- under 900px: the tree is a drawer, the note a sheet (note.css) ---------- */
+@media (max-width: 900px) {
+  :root { --bar-h: 48px; }
+  #side { z-index: 40; width: min(320px, 84vw); transform: translateX(-100%); visibility: hidden; }
+  body.nav-open #side { transform: none; visibility: visible; }
+  .nav-scrim { position: fixed; inset: 0; z-index: 35; display: block; border: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity .18s; } body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
+  .deck { left: 0; }
+  body.noted .content, body.noted .askl { margin-right: 0; }
+  #menu { visibility: visible; top: 2px; left: 2px; width: 44px; height: 44px; }
+  .lq-bar { gap: 2px; padding: 0 6px 0 46px; }
+  .ib { width: 40px; height: 40px; } .sd-h { height: 48px; } .sd-f .acct-btn { height: 40px; }
+  .lq-back { width: 32px; height: 44px; }
+  .lq-tools :is(.btn, .fb-btn), .lq-pick { height: 40px; } .lq-tools .btn.ghost.small:has(> .i + span) { width: 40px; }
+  .lq-tools .btn.primary { border: 4px solid transparent; border-radius: 10px; background-clip: padding-box; } /* a finger has 40px, the eye 32 */
+  .content > main { padding: 0 16px 40px; }
+  .content > main:not(.fill):has(> .lq-head) { padding-inline: 16px; } .content > main:not(.fill) > .lq-head > .lq-bar { margin-inline: -16px; }
+  .askl { padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); } .askl-line { height: 44px; } .askl-line input { font-size: 1rem; } .askl-go { height: 36px; } .askl-chip, .askl-o { min-height: 44px; }
+  .lq-fig { margin-top: 16px; font-size: var(--fs-base); } .lq-facts { display: none; }
+}
+@media (max-width: 640px) {
+  .lq-num { font-size: 1.875rem; line-height: 38px; }
+  .lq-tools :is(button, a, select), .lq-pick { font-size: min(var(--fs-base), 18px); } /* with very large text the title still has room */
+  .lq-tools .btn:not(.primary):has(> .i + span) > span { display: none; }
+  .lq-tools .btn.primary:has(> .i) { gap: 0; width: 40px; padding: 0; justify-content: center; font-size: 0; } /* its words stay for who listens */
+  .lq-path:has(.lq-state) nav { display: none; }
+}
+
+/* ---------- the first minutes: no frame ---------- */
+body.onb :is(#side, #menu, #note, .askl) { display: none; }
+body.onb .deck { left: 0; }
+
+@media (prefers-reduced-motion: reduce) { #side, .nav-scrim, .askl-chips { transition: none; } }
+@media (forced-colors: active) {
+  .lq-opt.on, .lq-tools .btn.on, .ib[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } .lq-opt[aria-disabled] { color: GrayText; }
+  .askl-panel, .askl-chips { border: 1px solid CanvasText; } .askl-o[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

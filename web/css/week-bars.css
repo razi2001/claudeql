@@ -1,0 +1,63 @@
+/* The weeks of a thing as bars (web/week-bars.mjs): in the note, across a page, in a row of a list. The markup has the heights, everything else is here.
+   --n: how many there are; --w: how wide a bar is, --g: the room between two; --dim: how strong a bar is drawn. */
+.wb-n1 { --n: 1; } .wb-n2 { --n: 2; } .wb-n3 { --n: 3; } .wb-n4 { --n: 4; } .wb-n5 { --n: 5; } .wb-n6 { --n: 6; } .wb-n7 { --n: 7; }
+.wb-n8 { --n: 8; } .wb-n9 { --n: 9; } .wb-n10 { --n: 10; } .wb-n11 { --n: 11; } .wb-n12 { --n: 12; } .wb-n13 { --n: 13; } .wb-n14 { --n: 14; }
+.wb-n15 { --n: 15; } .wb-n16 { --n: 16; } .wb-n17 { --n: 17; } .wb-n18 { --n: 18; } .wb-n19 { --n: 19; } .wb-n20 { --n: 20; } .wb-n21 { --n: 21; }
+.wb-note { --h: 98px; --g: clamp(2px, 20cqw / var(--n), 8px); --w: min(44px, (100cqw - (var(--n) - 1) * var(--g)) / var(--n)); }
+.wb-page { --h: 170px; --w: min(72px, 72cqw / var(--n)); --g: min(var(--w), (100cqw - var(--n) * var(--w)) / max(var(--n) - 1, 1)); }
+.wb:not(.wb-list) { container-type: inline-size; min-width: 0; font-variant-numeric: tabular-nums; }
+.wb-wait { height: calc(28px + var(--h) + 38px); --n: 9; } .wb-wait.wb-two { height: calc(54px + var(--h) + 38px); }
+
+/* the head: what the bars are, or the week under the pointer */
+.wb-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 20px; margin-bottom: 8px; color: var(--muted); font-size: var(--fs-sm); line-height: 20px; white-space: nowrap; }
+.wb .wb-h h3 { flex: none; margin: 0; color: inherit; font-size: inherit; font-weight: 400; letter-spacing: 0; line-height: inherit; }
+.wb-say { display: none; flex: none; } .wb-say b { margin-left: 6px; color: var(--strong); font-weight: 500; }
+.wb.reads :is(h3, .wb-back) { display: none; } .wb.reads .wb-say { display: block; }
+.wb-back { flex: none; margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--acc-ink); font: inherit; cursor: pointer; } .wb-back:hover { text-decoration: underline; text-underline-offset: 4px; } .wb-back[hidden] { display: none; }
+
+/* the legend: the two colours of the bars. An amount has the room of the longest one of all weeks: under the pointer nothing moves */
+.wb-two .wb-h { margin-bottom: 2px; }
+.wb-key { display: flex; gap: 20px; height: 20px; margin-bottom: 12px; color: var(--ink); font-size: var(--fs-sm); line-height: 20px; white-space: nowrap; }
+.wb-key span { display: flex; align-items: baseline; } .wb-key i { flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--k); } .wb-key .k-project i { opacity: .85; }
+.wb-key b { display: inline-grid; margin-left: 6px; color: var(--strong); font-weight: 500; } .wb-key b::after { content: attr(data-wide); height: 0; overflow: hidden; visibility: hidden; }
+
+/* a column is the target of its week: the bar and the room around it, from over its amount to the foot of the bars */
+.wb-in { display: flex; gap: var(--g); height: calc(18px + var(--h) + 20px); outline: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.wb-c { position: relative; flex: none; width: var(--w); padding-top: 18px; cursor: pointer; }
+.wb-c::before { content: ''; position: absolute; inset: -4px calc(var(--g) / -2) 20px; border-radius: 4px; transition: background-color var(--dur-1) linear; }
+.wb-c::after { content: ''; position: absolute; inset: auto calc(var(--g) / -2) 0; height: 20px; }
+.wb-c.pt::before { background: var(--hover); transition: none; }
+.wb-c:active::before { background: var(--press); transition: none; }
+.wb-c.none:not(.at) { cursor: default; } .wb-c.none:not(.at)::before { background: none; }
+.wb-b { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 1.5px; height: var(--h); pointer-events: none; }
+.wb-b svg { flex: none; width: 100%; min-height: 1px; border-radius: 2px; background: var(--k, var(--k-project)); opacity: var(--dim, 1); transition: opacity var(--dur-2) linear; }
+.wb-b .wb-o { opacity: calc(var(--dim, 1) * .85); } .wb-two .wb-b svg { min-height: 2px; } .wb-two .none svg { min-height: 1px; } .wb-stack .wb-o { opacity: calc(var(--dim, 1) * .55); }
+.wb :is(.run, .part) { --dim: .4; } .wb.on > .wb-in > *, .wb-list.on > svg { --dim: .35; } .wb.on :is(.run, .part) { --dim: .18; } .wb.on .at { --dim: 1; } .wb.on .at:is(.run, .part) { --dim: .7; }
+.wb :is(.run, .part) .wb-thin { --dim: .65; } .wb.on :is(.run, .part) .wb-thin { --dim: .4; } .wb.on .at .wb-thin { --dim: 1; }
+
+/* the words: amounts over the bars that matter, dates under them */
+.wb-v { display: none; margin-bottom: 3px; color: var(--ink); font-size: var(--fs-xs); font-weight: 400; line-height: 14px; white-space: nowrap; }
+.wb-x { --x: -50%; position: absolute; left: 50%; bottom: 0; color: var(--faint); font-size: var(--fs-xs); line-height: 16px; white-space: nowrap; translate: var(--x); pointer-events: none; }
+.wb-x.first { --x: 0px; left: 0; } .wb-x.end { --x: 0px; left: auto; right: 0; } .wb:is(.wb-n1, .wb-n2, .wb-n3, .wb-n4, .wb-n5) .wb-x.end { --x: -50%; left: 50%; right: auto; } .wb-x.short span { display: none; }
+.wb-x.ink, .wb-x.wb-on { color: var(--ink); } .wb-x.wb-on { display: none; }
+.wb-page:not(.wb-stack) .wb-v { display: block; color: var(--faint); } .wb-page .wb-x.first { --x: -50%; left: 50%; }
+.wb:not(.on) .say .wb-v, .wb.on .at .wb-v { display: block; color: var(--ink); } .wb.on .wb-c:not(.at) .wb-v { display: none; }
+.wb-note.on .wb-x.ink, .wb.on .at .wb-x { display: none; } .wb.on .at .wb-on { display: block; } /* across a page there is room for both dates */
+.wb .gone { visibility: hidden; }
+
+/* the keys: the weeks are one stop, the ring is round the one they stand on */
+.wb .wb-in:focus-visible { outline: none; } .wb:not(.on) .wb-in:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 4px; }
+.wb-in:focus-visible .at::before { outline: 2px solid var(--acc); outline-offset: -2px; } .wb-back:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* in a row of a list: bars alone; the row is the target */
+.wb-list { display: inline-flex; align-items: flex-end; gap: 3px; height: 24px; vertical-align: middle; }
+.wb-list svg { flex: none; width: 12px; min-height: .75px; border-radius: 1px; background: var(--k, var(--k-project)); opacity: calc(var(--dim, 1) * .85); }
+@media (min-width: 501px) and (max-width: 900px) { .wb-note { --w: min(72px, 72cqw / var(--n)); --g: min(var(--w), (100cqw - var(--n) * var(--w)) / max(var(--n) - 1, 1)); } } /* the note is as wide as the page: they end where its lists do */
+@media (max-width: 700px) {
+  .wb:is(.wb-note, .wb-page) { --h: 66px; } .wb-page { --g: clamp(2px, 20cqw / var(--n), 8px); --w: min(44px, (100cqw - (var(--n) - 1) * var(--g)) / var(--n)); }
+  .wb-page:not(.on) .wb-c:not(.say) .wb-v { display: none; } .wb-page .wb-x:not(.first, .ink, .end, .wb-on) { display: none; } .wb-page .wb-x.first { --x: 0px; left: 0; }
+  .wb-list { gap: 2px; } .wb-list svg { width: 8px; } .wb-list svg:not(:nth-last-child(-n + 5)) { display: none; }
+}
+@media (max-width: 360px) { .wb-list { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wb-c::before, .wb-b svg { transition: none; } }
+@media (forced-colors: active) { .wb svg { forced-color-adjust: none; background: CanvasText; } .wb svg.wb-t, .wb-key .k-routine i { background: Highlight; } .wb-key i { forced-color-adjust: none; } .wb-key .k-project i { background: CanvasText; } .wb-c.at .wb-b { outline: 1px solid Highlight; } }

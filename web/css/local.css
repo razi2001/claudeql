@@ -1,0 +1,34 @@
+/* The local version (web/local.mjs), loaded only there: what needs a team, the plugin or an account is not shown. */
+[data-local] :is(a[href^="claude:"], a[href^="#/new"], a[href^="#/campaigns"], a[href^="#/c/"], a[href^="#/i/"], a[href^="#/edit/"], a[href^="#/add"], a[href^="#/welcome"], a[href^="#/settings/machines"], a[href^="#/team"]) { display: none !important; }
+[data-local] :is(#ask, #setup-slot, .vw-why, .vw-shapes label:has([value="answers"]), .vw-dlg option[value="person"], .lq-opt[data-show="people"], .lq-pick option[value*="show=people"], [data-tpl="team"]) { display: none !important; }
+/* who did it is always the same person */
+[data-local] :is(.rn-tbl2 th:nth-child(2), .rn-whoc, .fb[data-fb="person"]) { display: none; }
+
+/* the foot of the tree: the way to a team, then the settings */
+.sd-f .lc-foot { display: grid; flex: 1; min-width: 0; } .sd-f .lc-foot + [data-settings] { display: none; }
+.sd-f .lc-set-a { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.sd-f .lc-set-a:hover { background: var(--hover); color: var(--ink); }
+.sd-f .lc-set-a .i { width: 16px; height: 16px; }
+@media (pointer: coarse), (max-width: 640px) { .sd-f .lc-set-a, .lc-go .btn { height: 44px; } }
+
+.lc-read { position: fixed; z-index: 30; left: 50%; bottom: 20px; transform: translateX(-50%); display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--raise); color: var(--muted); }
+.lc-read[hidden], .lc-bar[hidden] { display: none; }
+@media (max-width: 900px) { body.noted:not(.lc-first) .lc-read { top: calc(var(--bar-h) + 12px); bottom: auto; } } /* the sheet is at the bottom */
+.lc-bar { display: block; height: 2px; border-radius: 1px; background: var(--track); overflow: hidden; } .lc-bar svg { display: block; width: 100%; height: 2px; } .lc-bar rect { fill: var(--acc); transition: width .25s linear; }
+/* no session yet: the words, and under them what will stand there */
+[data-local] .gp-in:has(> .blank + .onb-pic) { display: grid; align-content: center; justify-items: center; gap: 32px; min-height: calc(100dvh - var(--bar-h) - 80px); }
+[data-local] .gp-in > .blank { padding: 0; } [data-local] .gp-in > .onb-pic { width: min(440px, 90%); } [data-local] .gp-in > .onb-pic svg { opacity: .6; }
+/* the sheet of the way to a team */
+.lc-dlg { width: min(420px, calc(100vw - 32px)); } .lc-p { display: flex; gap: 8px; margin: 0; color: var(--muted); } .lc-p.faint { color: var(--faint); font-size: var(--fs-sm); } .lc-p .i { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.lc-go { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.lc-go:last-child { margin-bottom: 0; }
+/* what went wrong can name a long path */
+.lc-dlg [role="status"] .lc-p { overflow-wrap: anywhere; }
+/* nothing to draw yet: the line stands in the middle, alone */
+.lc-first .lc-read { top: 50%; bottom: auto; width: 260px; transform: translate(-50%, -50%); border: 0; background: none; text-align: center; }
+body.lc-first :is(#stage, .gp-in, #note, .lq-tools, #tree) { visibility: hidden; }
+
+.lc-set { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin-inline: auto; }
+.lc-path { overflow-wrap: anywhere; }
+.lc-more { margin: 0; color: var(--faint); font-size: var(--fs-sm); }
+.lc-solo { align-content: center; gap: 8px; padding: 24px; text-align: center; } .lc-solo p { margin: 0; color: var(--muted); } .lc-solo code { white-space: nowrap; }

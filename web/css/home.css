@@ -1,0 +1,22 @@
+/* The exact list and the details over the graph, the follow-ups and Add to view (web/home.mjs). They stand in .gp-in of the graph page. */
+/* ---------- the list ---------- */
+.hm-lbar { margin-bottom: 12px; }
+.hm-find { position: relative; display: inline-flex; align-items: center; } .hm-find .i { position: absolute; left: 11px; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
+.hm-find .search { width: 220px; height: 32px; padding-left: 34px; border-radius: var(--r); }
+.hm-tables { display: grid; gap: 40px; } .hm-tables > .lq-card { padding: 0; border: 0; } .hm-nomatch { margin: 0; color: var(--muted); text-align: center; } .hm-nomatch[hidden] { display: none; }
+/* ---------- the sheets: Browse, Follow-ups, Add to view ---------- */
+.hm-add-t { margin: 0 0 12px; color: var(--muted); }
+.hm-adds { display: grid; gap: 2px; max-height: 50vh; margin: 0 -8px; overflow: auto; }
+.hm-add { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border: 0; border-radius: var(--r); background: none; color: var(--ink); font: 560 var(--fs-base) var(--sans); text-align: left; cursor: pointer; }
+.hm-add:hover { background: var(--hover); } .hm-add:disabled { opacity: .5; } .hm-add .i { flex: none; width: 17px; height: 17px; color: var(--muted); }
+.dl-menu > .hm-add-m { display: none; }
+/* on the narrowest phones the title of a list needs the room of the plus: it stands in the menu beside it, with its words */
+@media (max-width: 380px) { .lq-tools > [data-add]:has(+ .dl) { display: none; } .dl-menu > .hm-add-m { display: flex; min-height: 44px; } }
+.hm-add-e { margin: 10px 0 0; color: var(--bad); }
+/* a sheet is narrow: what was decided on a line of its own, what came of it under it. The sheet has their title. */
+.hm-fu .fu-head { display: none; } .hm-fu .fu-row { flex-wrap: wrap; } .hm-fu .fu-main { flex-basis: calc(100% - 80px); }
+.lq-note { margin: 0 auto; }
+@media (max-width: 640px) {
+  .hm-find { display: flex; } .hm-find .search { width: 100%; height: 44px; font-size: 1rem; }
+}
+@media (pointer: coarse), (max-width: 640px) { .gp .dl-pop > a { min-height: 44px; } }

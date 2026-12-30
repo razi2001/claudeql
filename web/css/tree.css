@@ -1,0 +1,36 @@
+/* The rows of the tree (web/tree.mjs): one line each, the name. */
+#tree { font-size: var(--fs-base); }
+.tr { position: relative; display: flex; align-items: center; gap: 4px; width: 100%; height: 26px; padding: 0 8px 0 2px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.tr:is(:hover, .lit) { background: var(--hover); color: var(--ink); }
+.tr.on { background: var(--acc-soft); color: var(--strong); }
+.tr-l1 { margin-top: 10px; color: var(--ink); font-weight: 550; } #tree > :first-child, [role="tree"] > .tr-l1:first-child { margin-top: 0; }
+.tr-l2 { padding-left: 14px; } .tr-l3 { padding-left: 28px; } .tr-l4 { padding-left: 42px; } .tr-l5 { padding-left: 56px; } .tr-l6 { padding-left: 70px; } .tr-l7 { padding-left: 84px; }
+/* a hairline under what is open, down to the last row it holds */
+.tr:is(.tr-l2, .tr-l3, .tr-l4, .tr-l5, .tr-l6, .tr-l7)::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 100%; pointer-events: none; --g: linear-gradient(var(--line), var(--line)) no-repeat; background: var(--g) 9.5px 0 / 1px 100%; }
+.tr.tr-l3::before { background: var(--g) 9.5px 0 / 1px 100%, var(--g) 23.5px 0 / 1px 100%; } .tr.tr-l4::before { background: var(--g) 9.5px 0 / 1px 100%, var(--g) 23.5px 0 / 1px 100%, var(--g) 37.5px 0 / 1px 100%; }
+.tr.tr-l5::before { background: var(--g) 9.5px 0 / 1px 100%, var(--g) 23.5px 0 / 1px 100%, var(--g) 37.5px 0 / 1px 100%, var(--g) 51.5px 0 / 1px 100%; }
+.tr.tr-l6::before { background: var(--g) 9.5px 0 / 1px 100%, var(--g) 23.5px 0 / 1px 100%, var(--g) 37.5px 0 / 1px 100%, var(--g) 51.5px 0 / 1px 100%, var(--g) 65.5px 0 / 1px 100%; } .tr.tr-l7::before { background: var(--g) 9.5px 0 / 1px 100%, var(--g) 23.5px 0 / 1px 100%, var(--g) 37.5px 0 / 1px 100%, var(--g) 51.5px 0 / 1px 100%, var(--g) 65.5px 0 / 1px 100%, var(--g) 79.5px 0 / 1px 100%; }
+/* its kind, as the dot of the graph */
+.tr-d { flex: none; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: var(--k, var(--k-region)); } .tr.off .tr-d { background: none; box-shadow: inset 0 0 0 1.25px var(--off); }
+.tr.path { color: var(--ink); } .tr.path.k-person { color: var(--strong); font-weight: 550; } /* whose usage it is */
+.tr-c { display: inline-grid; flex: none; place-items: center; width: 16px; height: 22px; color: var(--ghost); border-radius: 3px; }
+/* names only: what opens and closes a row is there when one is on it */
+.tr-c[data-fold]:hover { color: var(--ink); } .tr-c .i { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0; transition: transform .12s, opacity .12s; } .tr-c.open .i { transform: rotate(90deg); }
+.tr:is(:hover, .lit, :focus-visible) .tr-c .i { opacity: 1; }
+.tr-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tr.off:not(.on, .lit, :hover) .tr-t { color: var(--faint); }
+.tr-m { flex: none; padding-left: 8px; color: var(--faint); font-size: var(--fs-xs); }
+.tr-a { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.tr-a.ready { background: var(--acc); }
+.tr-more { color: var(--faint); } .tr-more .tr-t { padding-left: 20px; }
+/* the "+" of Campaigns and of Views stands on the row of its region */
+.tr.adds { width: calc(100% - 28px); }
+.tr-add { position: relative; display: grid; place-items: center; width: 26px; height: 26px; margin: -26px 0 0 auto; border-radius: var(--r-s); color: var(--faint); font-size: 1rem; line-height: 1; }
+.tr-add:hover { background: var(--hover); color: var(--ink); }
+#tree :focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+@media (max-width: 900px), (pointer: coarse) {
+  .tr { height: 36px; } .tr-c { height: 36px; width: 24px; } .tr-add { width: 36px; height: 36px; margin-top: -36px; } .tr.adds { width: calc(100% - 38px); }
+}
+@media (hover: none) { .tr-c .i { opacity: 1; } } /* a finger is never on it before it presses */
+@media (prefers-reduced-motion: reduce) { .tr-c .i { transition: none; } }
+@media (forced-colors: active) { .tr.on { outline: 2px solid Highlight; outline-offset: -2px; } .tr.lit { outline: 1px dashed Highlight; outline-offset: -1px; } }

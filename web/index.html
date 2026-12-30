@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaudeQL</title>
+  <script src="/theme.js"></script>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/frame.css">
+  <link rel="stylesheet" href="/css/tree.css">
+  <link rel="stylesheet" href="/css/note.css">
+  <link rel="stylesheet" href="/css/week-bars.css">
+  <link rel="stylesheet" href="/css/graph.css">
+  <link rel="stylesheet" href="/css/what-if.css">
+  <link rel="stylesheet" href="/css/liquid.css">
+  <link rel="stylesheet" href="/css/onboarding.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/sessions.css">
+  <link rel="stylesheet" href="/css/explore.css">
+  <link rel="stylesheet" href="/css/campaigns.css">
+  <link rel="stylesheet" href="/css/newcampaign.css">
+  <link rel="stylesheet" href="/css/views.css">
+  <link rel="stylesheet" href="/css/people.css">
+  <!-- What app.js needs only through another module: asked for at once, so a slow line does not fetch it step by step (test/preload.test.mjs). -->
+  <link rel="modulepreload" href="/rank.mjs">
+  <link rel="modulepreload" href="/chart.mjs">
+  <link rel="modulepreload" href="/world.mjs">
+  <link rel="modulepreload" href="/whose.mjs">
+  <link rel="modulepreload" href="/what-if.mjs">
+  <link rel="modulepreload" href="/local.mjs">
+  <link rel="modulepreload" href="/local-home.mjs">
+  <link rel="modulepreload" href="/example.mjs">
+  <link rel="modulepreload" href="/routes.mjs">
+  <link rel="modulepreload" href="/claude.mjs">
+  <link rel="modulepreload" href="/results.mjs">
+  <link rel="modulepreload" href="/motion.mjs">
+  <link rel="modulepreload" href="/boards.mjs">
+  <link rel="modulepreload" href="/show.mjs">
+  <link rel="modulepreload" href="/cards.mjs">
+  <link rel="modulepreload" href="/card-choices.mjs">
+  <link rel="modulepreload" href="/card-dialog.mjs">
+  <link rel="modulepreload" href="/card-moves.mjs">
+  <link rel="modulepreload" href="/view-page.mjs">
+  <link rel="modulepreload" href="/presets.mjs">
+  <link rel="modulepreload" href="/store.mjs">
+  <link rel="modulepreload" href="/tree.mjs">
+  <link rel="modulepreload" href="/note.mjs">
+  <link rel="modulepreload" href="/story.mjs">
+  <link rel="modulepreload" href="/week-bars.mjs">
+  <link rel="modulepreload" href="/frame.mjs">
+  <link rel="modulepreload" href="/ask.mjs">
+  <link rel="modulepreload" href="/campaign-list.mjs">
+  <link rel="modulepreload" href="/newcampaign-page.mjs">
+  <link rel="modulepreload" href="/question-page.mjs">
+  <link rel="modulepreload" href="/runs.mjs">
+  <link rel="modulepreload" href="/context.mjs">
+  <link rel="modulepreload" href="/context-graph.mjs">
+  <link rel="modulepreload" href="/routines.mjs">
+  <link rel="modulepreload" href="/home.mjs">
+  <link rel="modulepreload" href="/next-steps.mjs">
+  <link rel="modulepreload" href="/graph-page.mjs">
+  <link rel="modulepreload" href="/what-if-page.mjs">
+  <link rel="modulepreload" href="/place.mjs">
+  <link rel="modulepreload" href="/empty.mjs">
+  <link rel="modulepreload" href="/explore.mjs">
+  <link rel="modulepreload" href="/analysis.mjs">
+  <link rel="modulepreload" href="/campaign-cards.mjs">
+  <link rel="modulepreload" href="/campaign-filter.mjs">
+  <link rel="modulepreload" href="/campaign-deploy.mjs">
+  <link rel="modulepreload" href="/campaign-page.mjs">
+  <link rel="modulepreload" href="/campaign-results.mjs">
+  <link rel="modulepreload" href="/campaign-words.mjs">
+  <link rel="modulepreload" href="/question-time.mjs">
+  <link rel="modulepreload" href="/question-weeks.mjs">
+  <link rel="modulepreload" href="/people.mjs">
+  <link rel="modulepreload" href="/split.mjs">
+  <link rel="modulepreload" href="/names.mjs">
+  <link rel="modulepreload" href="/invite.mjs">
+  <link rel="modulepreload" href="/settings.mjs">
+  <link rel="modulepreload" href="/ql.mjs">
+  <link rel="modulepreload" href="/palette.mjs">
+  <link rel="modulepreload" href="/open.mjs">
+  <link rel="modulepreload" href="/actions.mjs">
+  <link rel="modulepreload" href="/notes.mjs">
+  <link rel="modulepreload" href="/campaign-note.mjs">
+  <link rel="modulepreload" href="/graph.mjs">
+  <link rel="modulepreload" href="/graph-layout.mjs">
+  <link rel="modulepreload" href="/graph-math.mjs">
+  <link rel="modulepreload" href="/graph-motion.mjs">
+  <link rel="modulepreload" href="/graph-names.mjs">
+  <link rel="modulepreload" href="/graph-draw.mjs">
+  <link rel="modulepreload" href="/graph-rest.mjs">
+  <link rel="modulepreload" href="/graph-hand.mjs">
+  <link rel="modulepreload" href="/graph-ways.mjs">
+  <link rel="modulepreload" href="/graph-twigs.mjs">
+  <link rel="modulepreload" href="/compare.mjs">
+</head>
+<body>
+  <div id="app"><main class="solo boot" role="status" aria-label="Loading"><svg viewBox="0 24 439.1 78" width="118" height="21" role="img" aria-label="ClaudeQL"><path fill="currentColor" d="M61.122 79C57.038 92.777 46.498 100.8 31.5 100.8C11.97 100.8 0 87.196 0 65C0 42.804 11.97 29.2 31.5 29.2C46.498 29.2 57.038 37.223 61.122 51H48.041C44.817 43.982 38.959 39.8 31.5 39.8C19.92 39.8 12.2 49.88 12.2 65C12.2 80.12 19.92 90.2 31.5 90.2C38.959 90.2 44.817 86.018 48.041 79ZM72.5 26H83.9V100H72.5ZM129 49H140.4V100H129V93.016C125.403 98.026 119.994 100.8 113.2 100.8C100.304 100.8 92.4 90.806 92.4 74.5C92.4 58.194 100.304 48.2 113.2 48.2C119.994 48.2 125.403 50.974 129 55.984ZM129 64.507C126.605 60.535 122.623 58.2 117.65 58.2C109.34 58.2 103.8 64.72 103.8 74.5C103.8 84.28 109.34 90.8 117.65 90.8C122.623 90.8 126.605 88.465 129 84.493ZM151.9 49H163.3V78C163.3 85.68 168.24 90.8 175.65 90.8C179.902 90.8 183.341 89.114 185.5 86.225V49H196.9V100H185.5V94.506C182.166 98.562 177.281 100.8 171.2 100.8C159.234 100.8 151.9 92.136 151.9 78ZM242.5 26H253.9V100H242.5V93.016C238.903 98.026 233.494 100.8 226.7 100.8C213.804 100.8 205.9 90.806 205.9 74.5C205.9 58.194 213.804 48.2 226.7 48.2C233.494 48.2 238.903 50.974 242.5 55.984ZM242.5 64.507C240.105 60.535 236.123 58.2 231.15 58.2C222.84 58.2 217.3 64.72 217.3 74.5C217.3 84.28 222.84 90.8 231.15 90.8C236.123 90.8 240.105 88.465 242.5 84.493ZM309.868 86.9C306.244 95.722 298.372 100.8 287.5 100.8C272.248 100.8 262.9 90.806 262.9 74.5C262.9 58.194 272.248 48.2 287.5 48.2C302.752 48.2 312.1 58.194 312.1 74.5C312.1 76.167 312.002 77.769 311.81 79.3H274.767C276.221 86.355 280.961 90.8 287.5 90.8C291.182 90.8 294.293 89.391 296.569 86.9ZM300.311 70.1C298.956 62.813 294.162 58.2 287.5 58.2C280.838 58.2 276.044 62.813 274.689 70.1ZM353.6 29.2C374.06 29.2 386.6 42.652 386.6 64.6C386.6 74.915 383.83 83.353 378.771 89.4H394.6V100H353.6C333.14 100 320.6 86.548 320.6 64.6C320.6 42.652 333.14 29.2 353.6 29.2ZM353.6 39.8C341.12 39.8 332.8 49.72 332.8 64.6C332.8 79.48 341.12 89.4 353.6 89.4C366.08 89.4 374.4 79.48 374.4 64.6C374.4 49.72 366.08 39.8 353.6 39.8ZM403.1 30H415.3V89.4H439.1V100H403.1Z"/></svg></main></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

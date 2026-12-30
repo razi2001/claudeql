@@ -1,0 +1,221 @@
+/* Team (People, Teams, Machines), a team, a person, Settings, and the dialogs that ask.
+   Loaded after web/style.css, so a rule here wins at the same specificity. Classes start with .pp-. No colour literal.
+   Everything stands on the page, parted by hairlines. */
+
+/* ---------- shared bits of the area ---------- */
+.pp-avatar-emo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-s); font-size: 1.125rem; }
+/* the name of a team or a person is its title and a field: it looks like the title until it is touched */
+.lq-path h1:has(.title-in) { flex: none; min-width: 0; overflow: visible; }
+.lq-path h1 .title-in { display: block; width: auto; max-width: min(46vw, 420px); margin: 0 -6px; padding: 0 6px; font: inherit; letter-spacing: inherit; line-height: 1.75rem; text-overflow: ellipsis; field-sizing: content; }
+.lq-path:has(.pp-tag) h1 { flex: 0 1 auto; } /* the role stays by the name */
+@media (max-width: 640px) { .lq-path:has(.title-in) .lq-tools { justify-content: flex-end; } .lq-path:has(.title-in) .lq-tools .fbar { margin-left: 0; } }
+.pp-tag { flex: none; color: var(--faint); font-size: var(--fs-sm); font-weight: 400; } .pp-of a { color: var(--muted); } .pp-of a:hover { color: var(--ink); }
+@media (max-width: 640px) { .lq-state .pp-of { display: none; } } /* there the name has the room; the teams are behind the three dots */
+
+.pp-sec { margin: 32px 0 8px; }
+.pp-sec h2 { flex: none; }
+.pp-sec > .faint { flex: 1; min-width: 0; }
+.pp-sec .search { width: 180px; height: 28px; }
+.pp-h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; color: var(--strong); font-size: var(--fs-base); font-weight: 550; }
+.pp-h3 .faint { font-weight: 400; }
+.pp-pad { margin: 0; padding: 10px 0; }
+.pp-empty .blank { padding: 56px 16px; }
+
+.pp-state { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+.pp-state .dot { flex: none; }
+
+/* People, Teams, Machines: three words, the chosen one darker; how many is said beside */
+.pp-seg { display: flex; gap: 2px; margin: 0 0 24px -10px; }
+.pp-seg-i { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-s); color: var(--muted); text-decoration: none; }
+.pp-seg-i:hover { background: var(--hover); color: var(--ink); }
+.pp-seg-i.on { background: var(--press); color: var(--strong); }
+.pp-seg-i:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.pp-tab-n { color: var(--faint); } .pp-seg-i.on .pp-tab-n { color: var(--muted); }
+.pp-seg + .sec { margin-top: 0; }
+.pp-hid { margin: -12px 0 12px; color: var(--muted); font-size: var(--fs-sm); }
+.pp-idle .pp-state { flex: 0 1 auto; min-width: 0; }
+.pp-idle b { font-weight: 450; }
+
+/* ---------- own work and routines, by name (web/split.mjs) ----------
+   Four columns of one width in every row, so the bars share a scale and the amounts a line. The head is the key of the colours. */
+.sp ul { margin: 0; padding: 0; list-style: none; }
+.sp-row { display: grid; grid-template-columns: 28px minmax(120px, 200px) 128px minmax(120px, 144px) minmax(0, 1fr); align-items: center; gap: 0 24px; min-height: 56px; color: var(--ink); text-decoration: none; }
+.sp-row > :nth-child(2) { margin-left: -12px; }
+.sp li { border-top: 1px solid var(--line); } .sp li[hidden] { display: none; }
+a.sp-row { margin: 0 -8px; padding: 0 8px; border-radius: var(--r-s); transition: background-color .12s var(--ease); } a.sp-row:hover { background: var(--hover); } a.sp-row:active { background: var(--press); } a.sp-row:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.sp-who { display: grid; min-width: 0; }
+.sp-n { display: flex; align-items: baseline; gap: 8px; min-width: 0; } .sp-n b { overflow: hidden; font-weight: 450; text-overflow: ellipsis; white-space: nowrap; } .sp-n small { flex: none; color: var(--faint); font-size: var(--fs-sm); }
+.sp-s { overflow: hidden; color: var(--muted); font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; } .sp-s .dot { display: inline-block; margin-right: 7px; vertical-align: 1px; }
+.sp-bar { display: block; order: 1; width: calc(100% - 26px); height: 8px; margin-left: 24px; overflow: visible; } /* a name and its amounts stand together, the bar after them */
+rect.sp-o { fill: var(--k-project); opacity: .85; } rect.sp-r { fill: var(--k-routine); }
+.sp-a, .sp-b { min-width: 0; color: var(--strong); text-align: right; font-variant-numeric: tabular-nums; }
+.sp-b small { display: block; overflow: hidden; color: var(--muted); font-size: var(--fs-xs); line-height: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+.sp-h { min-height: 32px; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; } .sp-h .sp-l { grid-column: 1 / 3; margin: 0; } .sp-h .search { width: 180px; height: 28px; }
+.sp-h .sp-a { grid-column: 3; color: inherit; } .sp-h .sp-b { grid-column: 4; margin: 0; color: inherit; } .sp-h b { margin-left: 4px; color: var(--ink); font-weight: 450; }
+.sp-h i { display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; } .sp-h .sp-a i { background: var(--k-project); opacity: .85; } .sp-h .sp-b i { background: var(--k-routine); }
+.pp-none { margin: 8px 0 0; }
+.pp-alone { margin: 0 0 24px; }
+
+.pp-idle { margin: 0; padding: 0; list-style: none; }
+.pp-idle li { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.pp-idle li + li { border-top: 1px solid var(--line); }
+.pp-idle .av { width: 26px; height: 26px; font-size: .6875rem; }
+.pp-idle a.grow { color: var(--ink); text-decoration: none; }
+.pp-idle a.grow:hover { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+
+/* ---------- teams ---------- */
+.pp-emo { display: grid; flex: none; place-items: center; width: 28px; color: var(--muted); font-size: 1.0625rem; }
+/* ---------- machines, and every list of connections ---------- */
+.pp-conns { margin: 0; padding: 0; list-style: none; }
+.pp-conn { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto auto auto; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; }
+.pp-conn + .pp-conn { border-top: 1px solid var(--line); }
+.pp-conn-t { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.pp-conn-n { font-weight: 450; }
+.pp-conn-k { flex: none; color: var(--faint); font-size: var(--fs-sm); }
+.pp-conn-k:empty { display: none; }
+.pp-conn-k a { color: inherit; } .pp-conn-k a:hover { color: var(--ink); }
+.pp-conn-s { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+.pp-conn-s:last-child { grid-column: 3 / -1; justify-self: end; }
+.pp-conn-a { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; cursor: pointer; }
+.pp-revoke { color: var(--muted); }
+.pp-revoke:hover { color: var(--bad); }
+.pp-adder { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); color: var(--faint); }
+.pp-adder .grow { color: var(--ink); }
+.pp-adder .i { display: none; }
+/* one more computer: its command, where the button was */
+.pp-connect { padding: 14px 0; border-top: 1px solid var(--line); }
+.pp-connect > p { margin: 0 0 10px; }
+
+/* ---------- a team and a person ---------- */
+.pp-first { margin-top: 20px; }
+/* the sum of one person and its two parts, as at the head of a note */
+.pp-fig { margin-top: 24px; } .pp-fig p { margin: 0; }
+@media (max-width: 900px) { .pp-fig { margin-top: -8px; } } /* the bar over it leaves 24: 16 in all, as over every other sum */
+.pp-sum { color: var(--strong); font-size: 2.75rem; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.pp-moved { margin-top: 4px; color: var(--muted); line-height: 1.25rem; } .pp-moved b { margin-right: 4px; color: var(--strong); font-weight: 500; }
+.pp-why { display: flex; gap: 6px; color: var(--ink); line-height: 1.25rem; white-space: nowrap; } .pp-why b { color: var(--strong); font-weight: 500; } .pp-why a { overflow: hidden; color: inherit; text-overflow: ellipsis; } .pp-why a:hover { text-decoration: underline; text-underline-offset: 4px; } .pp-why span { flex: none; }
+.pp-fig.own { min-height: calc(2.75rem * 1.15 + 4px + 2.5rem); } /* the sum and two lines, whatever they say: the weeks stand still */
+.pp-fig + .wb { margin-top: 32px; }
+/* where it goes, beside the latest sessions */
+.pp-two { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; margin-top: 32px; } .pp-two > :only-child { grid-column: 1 / -1; }
+.pp-camps .moves { margin: 0; }
+
+/* Manage: one fold under the numbers */
+.pp-manage { margin-top: 32px; border-top: 1px solid var(--line); }
+.pp-manage > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; }
+.pp-manage > summary::-webkit-details-marker { display: none; }
+.pp-manage > summary b { font-weight: 550; } .pp-manage > summary:hover b { color: var(--strong); }
+.pp-manage > summary > .i { flex: none; width: 14px; height: 14px; color: var(--faint); transition: transform .18s var(--ease); }
+.pp-manage[open] > summary > .i { transform: rotate(90deg); }
+.pp-mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 4px 0 20px; }
+.pp-mbox { min-width: 0; }
+.pp-mlist { margin: 0; padding: 0; list-style: none; }
+.pp-mrow { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.pp-mrow + .pp-mrow { border-top: 1px solid var(--line); }
+.pp-mrow .av { width: 20px; height: 20px; font-size: .625rem; }
+.pp-mrow a { color: var(--ink); text-decoration: none; } .pp-mrow a:hover { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; }
+.pp-mrow .icon-btn { color: var(--faint); } .pp-mrow .icon-btn:hover { color: var(--bad); }
+.pp-mrow .icon-btn .i { width: 14px; height: 14px; }
+.pp-chips { display: grid; }
+.pp-chips .cchip { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--ink); text-decoration: none; }
+.pp-chips .cchip + .cchip { border-top: 1px solid var(--line); }
+.pp-danger { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pp-danger b { font-weight: 450; }
+.pp-danger .btn { flex: none; }
+
+/* ---------- dialogs ---------- */
+dialog.pp-ask { width: 420px; }
+.pp-ask h3 { margin: 0 0 6px; }
+.pp-ask-s { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+.pp-ask form { display: grid; gap: 12px; margin: 0; }
+.pp-ask .pp-adder { margin-bottom: 12px; padding: 10px 0; }
+.pp-link { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 4px 4px 4px 10px; border: 1px solid var(--line-2); border-radius: var(--r-s); }
+.pp-link code { flex: 1; min-width: 0; font-size: var(--fs-sm); }
+/* Who is here, to put in a team: each with a button. A long list scrolls inside. */
+.pp-pick { max-height: min(320px, 44vh); margin: 0 0 12px; padding: 0; overflow-y: auto; list-style: none; }
+.pp-pick li { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.pp-pick li[hidden] { display: none; }
+.pp-pick li + li { border-top: 1px solid var(--line); }
+.pp-pick .av { width: 26px; height: 26px; font-size: .6875rem; }
+.pp-ask > .search { width: 100%; margin: 8px 0; }
+.pp-ask-in { width: 100%; height: 34px; }
+.pp-ask .ask-actions { margin-top: 4px; }
+.pp-came { margin: 0 0 16px; padding: 0; list-style: none; }
+.pp-came li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; font-size: var(--fs-sm); }
+.pp-came li + li { border-top: 1px solid var(--line); }
+.pp-came .faint { flex: none; }
+.pp-invite [data-new] { margin-left: -12px; color: var(--muted); }
+/* Deleting the workspace: its name is typed first (web/forget.mjs) */
+.pp-ask form .pp-ask-s { margin: 0; }
+.fg-l { color: var(--muted); }
+.fg-l b { color: var(--strong); font-weight: 600; overflow-wrap: anywhere; }
+.fg-e { margin: 0; color: var(--bad); }
+
+/* ---------- settings ---------- */
+.pp-set { display: grid; grid-template-columns: 152px minmax(0, 1fr); gap: 40px; align-items: start; max-width: 860px; }
+.pp-idx { position: sticky; top: calc(var(--bar-h) + 24px); display: grid; gap: 1px; margin-left: -10px; }
+.pp-idx a { display: flex; align-items: center; text-decoration: none; height: 28px; padding: 0 10px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: 400 var(--fs-base) var(--sans); text-align: left; white-space: nowrap; cursor: pointer; }
+.pp-idx a:hover { background: var(--hover); color: var(--ink); }
+.pp-idx a[aria-current] { background: var(--press); color: var(--strong); }
+.pp-set-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; min-width: 0; }
+.pp-ssec { scroll-margin-top: 8px; }
+.pp-ssec-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.pp-ssec-h h2:focus { outline: none; }
+.pp-ask-c { display: flex; align-items: center; gap: 8px; margin: 12px 0 20px; color: var(--ink); cursor: pointer; }
+.pp-tab-add { align-self: center; width: 28px; height: 28px; color: var(--muted); }
+.pp-tdel { margin: 0; text-align: center; } .pp-tdel .btn { color: var(--faint); }
+.pp-ssec-h h2 { flex: none; margin: 0; color: var(--strong); font-size: var(--fs-base); font-weight: 550; }
+.pp-ssec-h .faint { font-size: var(--fs-sm); }
+.pp-ssec .scard { padding: 0; overflow-x: auto; }
+.pp-ssec .srow { min-height: 46px; padding: 8px 0; }
+.pp-ssec .srow.col { padding: 12px 0; }
+.pp-ssec .srow-k { font-weight: 450; }
+.pp-ssec .srow > .av { width: 28px; height: 28px; font-size: .75rem; }
+.pp-srow .sub { color: var(--faint); font-size: var(--fs-sm); }
+.pp-srow .btn, .pp-srow .seg { flex: none; }
+.pp-in { width: 260px; max-width: 100%; }
+.pp-intro-h { display: flex; align-items: baseline; gap: 10px; }
+.pp-intro-h .srow-k { flex: 1; }
+.pp-intro-h .faint { font-size: var(--fs-sm); }
+.pp-srow textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+.pp-dl { width: 100%; }
+.pp-dl th:first-child, .pp-dl td:first-child { padding-left: 0; } .pp-dl th:last-child, .pp-dl td:last-child { padding-right: 0; }
+.pp-dl td { padding-block: 6px; } .pp-dl b { font-weight: 450; }
+.pp-dl tbody tr:last-child td { border-bottom: 0; }
+.pp-fmts { display: inline-flex; gap: 2px; }
+.pp-fmts .btn { min-width: 40px; justify-content: center; }
+.pp-priv { display: grid; gap: 10px; margin: 0; padding: 12px 0 0; list-style: none; }
+.pp-priv li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
+.pp-priv .i { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--faint); }
+.pp-priv .i.goodc { color: var(--good); } .pp-priv .i.bad { color: var(--bad); }
+
+/* Settings > Machines: your machines, then your routines */
+.pp-sblock { padding: 12px 0 4px; }
+.pp-sblock + .pp-sblock, .pp-sblock + .srow, .srow + .pp-sblock { border-top: 1px solid var(--line); }
+.pp-sblock-h { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: var(--fs-sm); }
+.pp-sblock-h b { font-weight: 450; }
+.pp-sblock .card.connect { margin: 4px 0 12px; padding: 16px 0 0; }
+
+/* ---------- narrow ---------- */
+@media (max-width: 1180px) { .pp-dl-what { display: none; } }
+@media (max-width: 900px) {
+  .pp-mgrid { grid-template-columns: minmax(0, 1fr); } .pp-two { grid-template-columns: minmax(0, 1fr); }
+  .pp-set { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pp-idx { position: static; display: flex; flex-wrap: wrap; }
+  .pp-idx a { flex: none; }
+  .pp-conn { grid-template-columns: 6px minmax(0, 1fr) auto; grid-template-areas: "d t a" "d s r"; row-gap: 2px; }
+  .pp-conn > .dot { grid-area: d; align-self: start; margin-top: 9px; }
+  .pp-conn-t { grid-area: t; } .pp-conn-s { grid-area: s; } .pp-conn-a { grid-area: a; justify-self: end; } .pp-conn > :last-child { grid-area: r; justify-self: end; }
+  .pp-conn > .pp-conn-s { grid-area: s; justify-self: start; }
+}
+@media (max-width: 640px) {
+  .pp-sec { flex-wrap: wrap; }
+  /* the bar goes under the name and its amounts */
+  .sp-row { grid-template-columns: 28px minmax(0, 1fr) 60px 96px; gap: 10px 12px; } a.sp-row { padding-block: 12px 14px; } .sp-row > :nth-child(2) { margin-left: 0; } .sp-row > .sp-bar { grid-column: 1 / -1; grid-row: 2; width: calc(100% - 2px); margin-left: 0; }
+  .sp-h { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 16px; padding-bottom: 8px; } .sp-h .sp-l { flex: 1 0 100%; } .sp-h .search { width: 100%; height: 40px; }
+  .pp-sum { font-size: 1.875rem; line-height: 2.375rem; } .pp-fig.own { min-height: calc(2.375rem + 4px + 2.5rem); }
+  /* a wide control takes the line under its label */
+  .pp-srow:has(> .pp-in) { flex-wrap: wrap; } .pp-srow:has(> .pp-in) > .grow { flex-basis: 100%; }
+  .pp-in { width: 100%; }
+}
+@media (max-width: 480px) { .pp-srow:has(> .btn + .btn) { flex-wrap: wrap; } .pp-srow:has(> .btn + .btn) > .grow { flex-basis: 100%; } } /* so do two buttons */

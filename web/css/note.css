@@ -1,0 +1,112 @@
+/* The note of the open node (web/note.mjs, web/notes.mjs). A panel at the right; under 900px a sheet over the Claude line. */
+#note { position: absolute; inset: 0 0 0 auto; z-index: 14; width: var(--note-w); overflow: hidden auto; border-left: 1px solid var(--line); background: var(--raise); transform: translateX(100%); visibility: hidden; transition: transform .18s cubic-bezier(.3, 0, .2, 1), visibility .18s; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+body.noted #note { transform: none; visibility: visible; }
+body:not(.graphed) #note { transition: none; } /* a full page comes in at once, not under a note that slides away */
+.nt-grab { display: none; }
+.nt { display: flex; flex-direction: column; min-height: 100%; padding: 24px 24px 0; font-size: var(--fs-base); }
+.nt > * { flex: none; }
+.nt.in { animation: nt-in .18s ease-out; } @keyframes nt-in { from { opacity: 0; } }
+.nt p { margin: 0; } .nt .num { font-variant-numeric: tabular-nums; }
+
+/* what it is, how much, how it moved, because of what */
+.nt-k { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+.nt-k > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--k, var(--k-region)); } .nt-k.off > i { background: none; box-shadow: inset 0 0 0 1.5px var(--off); }
+.nt-in { min-width: 0; margin-left: -4px; overflow: hidden; text-overflow: ellipsis; } .nt-in a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.nt-h { margin: 6px 0 0; color: var(--strong); font-size: 1.1875rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.625rem; overflow-wrap: anywhere; outline: none; } .nt > .nt-h:first-child { margin-top: 0; } .nt .nt-h:focus-visible { outline: none; }
+.nt-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 16px; } .nt-at { color: var(--muted); white-space: nowrap; }
+.nt .nt-n { margin-top: 16px; color: var(--strong); font-size: 2.5rem; font-weight: 300; letter-spacing: -.03em; line-height: 3rem; white-space: nowrap; } .nt .nt-sum .nt-n { margin-top: 0; } .nt .nt-n.say { font-size: 1.625rem; letter-spacing: -.015em; line-height: 2.125rem; white-space: normal; } .nt-n small { margin-left: 6px; color: var(--muted); font-size: .9375rem; font-weight: 400; letter-spacing: 0; line-height: 0; }
+.nt-on:has(+ .nt-weeks) { min-height: calc(1.5em + 2.5rem - 2px); } /* a line and two more: the weeks stand still, whatever is said over them */
+.nt-w { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; color: var(--muted); line-height: 1.5; } .nt-w b { color: var(--strong); font-weight: 500; }
+.nt-new { margin-top: 2px; color: var(--muted); line-height: 1.25rem; }
+.nt-own { color: var(--ink); line-height: 1.25rem; } .nt .nt-own { margin-top: 10px; }
+.nt-why { position: relative; display: flex; gap: 8px; color: var(--ink); line-height: 1.25rem; } .nt .nt-why { margin: 10px 0 0; } .nt p.nt-why + p.nt-why { margin-top: 2px; }
+.nt-why::before { content: ''; position: absolute; inset: -4px -8px; z-index: -1; border-radius: var(--r-s); } a.nt-why { isolation: isolate; } a.nt-why:is(:hover, .lit)::before { background: var(--hover); } a.nt-why:active::before { background: var(--press); }
+.nt p.nt-why + p.nt-why.off { margin-top: 10px; } .nt-why.off > i { background: none; box-shadow: inset 0 0 0 1.5px var(--off); }
+.nt-why > i { flex: none; width: 8px; height: 8px; margin-top: calc(.625rem - 4px); border-radius: 50%; background: var(--k, var(--k-region)); }
+.nt-wy { display: flex; flex-wrap: wrap; gap: 0 .3em; min-width: 0; } .nt-who { display: flex; gap: .3em; min-width: 0; max-width: 100%; white-space: nowrap; } .nt-who .num { flex: none; }
+.nt :is(.nt-why, .nt-own) b { color: var(--strong); font-weight: 500; }
+.nt .nt-p { margin-top: 10px; color: var(--muted); line-height: 1.25rem; overflow-wrap: anywhere; }
+
+/* what the figures are of: one person or everyone, one project or all of them */
+.nt-sc { display: flex; gap: 2px; margin: 12px 0 0 -10px; font-size: var(--fs-sm); } .nt-sc + .nt-sc { margin-top: 2px; }
+.nt-sc a { min-width: 0; overflow: hidden; padding: 5px 10px; border-radius: var(--r-s); color: var(--muted); line-height: 1.125rem; text-overflow: ellipsis; white-space: nowrap; } .nt-sc a:last-child { flex: none; }
+.nt-sc a:hover { background: var(--hover); color: var(--ink); } .nt-sc a.on { background: var(--press); color: var(--strong); }
+@media (pointer: coarse) { .nt-sc a { padding-block: 9px; } }
+
+/* the weeks, the lists */
+.nt-s { margin-top: 32px; } .nt-weeks { margin-top: 24px; } .nt-sum + .nt-weeks { margin-top: 20px; } .nt-rows { margin-top: 20px; }
+body.figs-old #note .nt > .nt-weeks { opacity: 1; } /* they are the same in every period */
+.nt-sh { min-height: 20px; margin-bottom: 8px; color: var(--faint); font-size: var(--fs-sm); white-space: nowrap; } .nt-sh h3 { margin: 0; } .nt-sh.reads h3 { color: var(--ink); font-variant-numeric: tabular-nums; }
+.nt-s h3 { margin: 0 0 6px; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; letter-spacing: 0; }
+.nt-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* one set of columns for a list: a wide change moves the amounts of all its rows, never of one */
+.nt-l { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 12px; } .nt-l > * { grid-column: 1 / -1; } .nt-l.nt-bare { grid-template-columns: minmax(0, 1fr) auto; }
+.nt-r { position: relative; display: grid; grid-template-columns: subgrid; align-items: center; min-height: max(32px, 1.75rem); margin: 0 -8px; padding: 0 8px; border-radius: var(--r-s); }
+.nt-r + .nt-r::before { content: ''; position: absolute; inset: 0 8px auto; height: 1px; background: var(--line); }
+.nt-r.off .nt-t { color: var(--faint); } .nt-rows .nt-t { color: var(--muted); }
+/* what the rows are together, at the right of their title; and under a row a few small words */
+.nt-hs { display: flex; justify-content: space-between; } .nt-hs b { color: var(--strong); font-weight: 550; }
+.nt-u { grid-column: 1 / -1; grid-row: 2; margin: -4px 0 7px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.125rem; }
+/* a question and what agents answer most */
+.nt-r.nt-q { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-block: 8px; } .nt-qq { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-sm); line-height: 1.125rem; } .nt-r.nt-q :is(b, .nt-t) { color: var(--strong); } .nt-r.nt-w8 { height: 54px; }
+a.nt-r:is(:hover, .lit), .nt-r.lit { background: var(--hover); } a.nt-r:active { background: var(--press); }
+.nt-bare .nt-r:not(.nt-q) > .nt-c { display: none; }
+/* the amounts stand at the edge, under the bars and the lines: a change stands left of its amount */
+.nt-l:not(.nt-bare) > .nt-r:not(.nt-q) > .nt-c { grid-area: 1 / 2; } .nt-l:not(.nt-bare) > .nt-r:not(.nt-q) > b.num { grid-area: 1 / 3; }
+.nt-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nt-r b { color: var(--strong); font-weight: 450; } .nt-r > b.num { text-align: right; }
+.nt-c { color: var(--strong); font-size: var(--fs-sm); font-weight: 450; text-align: right; white-space: nowrap; } .nt-q .nt-c { color: var(--muted); font-weight: 400; }
+/* how much of the largest one each is */
+.nt-part { position: absolute; left: 8px; bottom: -1px; z-index: 1; width: calc(100% - 16px); height: 3px; } .nt-part rect { fill: var(--k, var(--k-project)); opacity: .55; }
+.nt-m { justify-self: start; margin-top: 6px; padding: 4px 0; color: var(--muted); font-size: var(--fs-sm); } .nt-m:hover { color: var(--acc-ink); }
+.nt .nt-ask { margin-top: 24px; line-height: 1.25rem; } .nt-ask a { color: var(--acc-ink); text-decoration: underline; text-decoration-color: var(--acc-line); text-underline-offset: 4px; } .nt-ask a:hover { text-decoration-color: currentColor; }
+
+/* the buttons stay at the foot of the panel, whatever is over them */
+.nt-a { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto -24px 0; padding: 20px 24px; background: var(--raise); }
+.nt-out { flex: none; width: 10px; height: 10px; margin-left: 6px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .6; } .nt-mi .nt-out { margin-left: auto; }
+/* what runs on its own: its state at the left, what one can do at the right */
+.nt-sw { flex-direction: row; gap: 10px; min-height: 32px; margin-right: auto; } .nt-a .btn { height: auto; min-height: 32px; } .nt-a .nt-more { width: 32px; padding: 0; border-color: transparent; color: var(--muted); } .nt-a .nt-more:hover, .nt-a .nt-more[aria-expanded="true"] { background: var(--hover); color: var(--ink); } .nt-more svg { width: 16px; height: 16px; fill: currentColor; }
+.nt-a.early { order: 1; }
+.nt-a .dl-pop { top: auto; bottom: calc(100% + 6px); min-width: 200px; }
+.nt-e { margin-top: 28px; color: var(--muted); } .nt-e b { display: block; color: var(--ink); font-weight: 550; } .nt-e p { margin-top: 4px; } .nt-e .btn { margin-top: 12px; }
+.nt :focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; } .nt a.nt-why:focus-visible { outline-offset: 4px; border-radius: 4px; } .nt-ask a:focus-visible { outline-offset: 3px; border-radius: 2px; }
+/* a dashboard: it grows with the window */
+@media (min-width: 901px) {
+  #note { --fs-xs: clamp(.75rem, .3vw + .45rem, .9375rem); --fs-sm: clamp(.8125rem, .35vw + .45rem, 1.0625rem); --fs-base: clamp(.90625rem, .42vw + .5rem, 1.1875rem); }
+  .nt { padding: clamp(24px, 2vw, 40px) clamp(24px, 2vw, 40px) 0; }
+  .nt > .nt-a { margin: auto calc(clamp(24px, 2vw, 40px) * -1) 0; padding: 20px clamp(24px, 2vw, 40px) 24px; }
+  .nt-h { font-size: clamp(1.25rem, .6vw + .75rem, 1.75rem); line-height: 1.3; }
+  .nt .nt-n { font-size: clamp(2.75rem, 3vw, 4.5rem); line-height: 1.15; }
+  .nt-r:not(.nt-q) { min-height: clamp(38px, 2.4vw, 50px); }
+  .nt-a .btn { min-height: 36px; font-size: var(--fs-base); } .nt-a .nt-more { width: 36px; }
+}
+@media (max-width: 900px) and (min-height: 481px) {
+  /* its height is taken from the middle, so the graph is never under it; as it stands at first all the weeks are in it (SHEET of note.mjs) */
+  #note { inset: auto; position: relative; order: 1; flex: none; width: auto; height: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; transform: none; transition: none; }
+  body.noted #note { height: max(42dvh, min(22rem, 56dvh)); overscroll-behavior: contain; } body.noted.note-low #note { height: 8.875rem; overflow: hidden; } body.noted.note-tall #note { height: calc(100dvh - var(--bar-h) - 62px); } #note.pulled { user-select: none; }
+  body.noted #note:not(.pulled) { transition: height .18s cubic-bezier(.3, 0, .2, 1); }
+  /* the handle: a press shows more or less, a pull moves the sheet; so does its head */
+  .nt-grab { position: sticky; top: 0; z-index: 2; display: grid; place-items: center; width: 100%; height: 22px; margin-bottom: -8px; padding: 0; border: 0; background: var(--raise); touch-action: none; cursor: grab; } .nt-grab::before { content: ''; position: absolute; inset: -6px 0 -10px; } .nt-grab::after { content: ''; width: 36px; height: 4px; border-radius: 2px; background: var(--line-3); }
+  .nt :is(.nt-k, .nt-h, .nt-sum, .nt-n, .nt-on) { touch-action: none; }
+  /* what it is in lies over the handle, and is as tall as a finger */
+  .nt-in { overflow: visible; } .nt-in a { position: relative; z-index: 3; display: inline-block; max-width: 100%; margin: -12px 0; padding: 12px 0; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+}
+@media (max-width: 900px) {
+  .askl { order: 2; }
+  body.graphed .askl { position: relative; pointer-events: auto; background: var(--bg); } body.graphed .askl.live { z-index: 21; }
+  .nt { padding: 8px 16px 0; } .nt-h { margin-top: 2px; font-size: 1.0625rem; line-height: 1.5rem; } .nt-sum, .nt .nt-n { margin-top: 6px; } .nt .nt-n { font-size: 1.875rem; line-height: 2.375rem; } .nt-s { margin-top: 20px; } .nt-weeks { margin-top: 20px; } .nt-rows { margin-top: 12px; } .nt-a { position: static; margin: auto -16px 0; padding: 12px 16px 16px; } .nt-a.early { order: 0; margin-top: 4px; padding-bottom: 0; }
+  .nt-r, .nt-a .btn, .nt-sw { min-height: 44px; } .nt-chart svg { touch-action: pan-y; } .nt-a .nt-more { width: 44px; } .nt-m { padding: 12px 0; margin: 0; } a.nt-why::before { inset-block: -10px; }
+}
+/* a phone on its side has no height for a sheet: the note stands at the side, all of it, as on a wide window */
+@media (max-width: 900px) and (max-height: 480px) { :root { --note-w: min(320px, 46vw); } body.noted .deck > :is(.content, .askl) { margin-right: var(--note-w); } .nt { padding-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { #note, body.noted #note:not(.pulled) { transition: none; } .nt.in { animation: none; } }
+@media (forced-colors: active) { .nt-k > i, .nt-why > i { border: 3.5px solid CanvasText; } .nt-r.lit { outline: 1px dashed Highlight; } }
+
+.nt-qw { grid-column: 1 / -1; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.125rem; white-space: normal; } .nt-r.nt-q.off b { color: var(--muted); font-weight: 450; }
+.nt.k-campaign .nt-p { color: var(--ink); }
+/* A campaign: a section has a large title over a line, a question is plain with its number, its result is bold and drawn as on the page. */
+.nt-over { position: relative; color: var(--ink); line-height: 1.4; } .nt-over:has(.nt-no) { padding-left: 26px; } .nt-over > .nt-no { top: 0; left: 0; } .nt .nt-over { margin-top: 20px; } .nt-over + .nt-sum { margin-top: 4px; }
+.nt.k-campaign .nt-l > h3 { margin-bottom: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line-3); color: var(--strong); font-size: calc(var(--fs-base) * 1.15); font-weight: 650; line-height: 1.5rem; letter-spacing: -.01em; }
+.nt.k-campaign .nt-r.nt-q { gap: 6px 12px; padding-block: 12px; } .nt-r.nt-q:has(.nt-no) { padding-left: 34px; } .nt.k-campaign .nt-qq { color: var(--ink); font-size: var(--fs-base); line-height: 1.4; }
+.nt-no { position: absolute; top: 12px; left: 8px; color: var(--muted); font-size: var(--fs-base); font-style: normal; line-height: 1.4; }
+.nt-q > .rs { grid-column: 1 / -1; } .nt-q .rs-l.top > .rs-t { color: var(--strong); font-weight: 600; } .nt-q .rs-l { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto; } .nt-q .rs-n { min-width: 3em; } .nt.k-campaign .nt-r.nt-q.off b { color: var(--muted); } .nt.k-campaign .nt-r.nt-w8 { height: 84px; }
+@media (max-width: 1240px) { .nt-q .rs-l { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 8px; } }

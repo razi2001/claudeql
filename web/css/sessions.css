@@ -1,0 +1,139 @@
+/* Sessions, a session, a skill, Routines and Context: the usage pages.
+   Loaded after web/style.css, so a rule here wins at the same specificity. That file has the pieces (.kpi, .rank, .card,
+   .sec ...); here is only what these pages add: .rn- sessions, .ro- routines, .cx- context. No colour literal: every colour is a
+   token, so light and dark both work. */
+
+/* ---------- shared by the three pages ---------- */
+.rn-used { margin-bottom: var(--sp-8); }
+.ro-all .sec, .rn-turns2 .sec, #rn-list .sec, .rn-used .h2 { margin-top: 0; }
+.rn-chart-c { padding-top: 12px; }
+/* the schedules: the list of things, with how often each ran and when it last did */
+.ro-all { display: grid; gap: 32px; } .ro-all > *[hidden] { display: none; } .ro-h { margin: 0; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; line-height: 20px; }
+.ro-all col.rt-c-runs { width: 80px; } .ro-all col.rt-c-last { width: 116px; } .ro-all col.rt-c-more { width: 44px; }
+.ro-all :is(.rt-runs, .rt-last) { color: var(--muted); font-size: var(--fs-base); white-space: nowrap; } .ro-why { color: var(--ink); }
+@container (max-width: 819px) { .ro-all :is(col.rt-c-last, .rt-h-last, .rt-last) { display: none; } }
+@container (max-width: 639px) { .ro-all :is(col.rt-c-runs, .rt-h-runs, .rt-runs, .ro-more) { display: none; } }
+.rn-skills { margin-bottom: 40px; }
+#rn-top:empty { display: none; }
+.kpis + section, .kpis + .rn-used { margin-top: var(--sp-6); }
+
+/* The period sub line holds a little more on these pages: keep it on one line where it fits. */
+
+/* ---------- Sessions: the top ---------- */
+.rn-chart-h { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); }
+.lq-filters #rn-q { width: 220px; }
+/* a figure beside the chart: its name, the sum, and what it was in the words of the note */
+.rn-fig { display: grid; gap: 2px; } .rn-fig > span, .rn-fig > small { color: var(--muted); font-size: var(--fs-sm); line-height: 20px; } .rn-fig > b { font-size: var(--fs-xl); font-weight: 600; line-height: 28px; letter-spacing: -.01em; } .rn-fig > small > b { color: var(--strong); font-weight: 500; }
+
+/* ---------- Sessions: the log, by day ---------- */
+.box.rn-log:has(> table) { overflow: visible; } /* on a phone too: in a box that scrolls by itself its head would stand on the first row */
+.rn-tbl2 { table-layout: auto; }
+.rn-tbl2.no-who th:nth-child(2), .no-who .rn-whoc { display: none; } /* names are hidden */
+.rn-tbl2 thead th { position: sticky; top: var(--bar-h); z-index: 2; background: var(--bg); box-shadow: inset 0 -1px 0 var(--line); }
+.rn-tbl2 th.r, .rn-tbl2 td.r { text-align: right; } .rn-tbl2 th[aria-sort] { color: var(--ink); }
+.rn-tbl2 td { padding-top: 9px; padding-bottom: 9px; white-space: nowrap; }
+.rn-tbl2.rows td { padding-top: 9px; padding-bottom: 9px; }
+.rn-tbl2 tr.rn-day td { position: sticky; top: calc(var(--bar-h) + 31px); z-index: 1; padding: 16px 8px 6px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.rn-tbl2 tbody tr.rn-day:first-child td { padding-top: 10px; }
+.rn-day td { font-size: var(--fs-sm); }
+.rn-day-l { color: var(--ink); font-weight: 600; }
+.rn-day-n { margin-left: 10px; color: var(--faint); }
+.rn-when { width: 1%; }
+.rn-when .rowname { color: var(--muted); font-weight: 450; }
+.rn-when .rowname:hover { color: var(--ink); }
+.rn-whoc .rn-who span { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+.rn-what { width: 40%; max-width: 0; }
+.rn-what-l { display: flex; align-items: baseline; gap: 8px; min-width: 0; overflow: hidden; }
+.rn-skill { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; }
+.rn-skill .pre, .rn-tl .pre, h1 .pre { color: var(--faint); font-weight: 450; }
+.rn-skill:hover { color: var(--acc); }
+.rn-proj { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--muted); font-size: var(--fs-sm); text-overflow: ellipsis; }
+.rn-act { color: var(--muted); }
+.rn-tbl2 tr.hi .rn-cost > .num { color: var(--strong); font-weight: 550; }
+.rn-cbar { display: inline-block; width: 48px; height: 8px; margin-left: 8px; vertical-align: middle; overflow: visible; }
+.rn-cbar-t { fill: var(--track); }
+.rn-cbar-f { fill: var(--c1); }
+.rn-fail { width: 1%; }
+.rn-err { color: var(--bad); }
+.rn-open { width: 1%; padding-left: 4px !important; }
+.rn-open .open-btn { margin-block: -4px; opacity: 0; transition: opacity .12s var(--ease); } /* it makes no row taller than the others */
+.rn-tbl2 tr:hover .rn-open .open-btn, .rn-open .open-btn:focus-visible { opacity: 1; }
+.rn-more .btn .faint { margin-left: 2px; }
+#rn-top:not([hidden]) + #rn-list { margin-top: var(--sp-8); }
+.rn-show { margin-left: auto; color: var(--muted); font-weight: 450; } .rn-show[aria-expanded="true"] { background: var(--press); color: var(--strong); }
+
+/* ---------- one session ---------- */
+.rn-used { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-6); }
+.rn-used section { min-width: 0; }
+.rn-bars { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rn-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; column-gap: 12px; align-items: baseline; font-size: var(--fs-sm); }
+.rn-bars-n a { color: var(--ink); } .rn-bars-n a:hover { color: var(--acc); }
+.rn-bars b { font-weight: 450; }
+.rn-bars-b { grid-column: 1 / -1; width: 100%; height: 3px; }
+.rn-none { margin: 0; font-size: var(--fs-sm); }
+
+/* The turns, as a timeline. */
+.rn-turns2 { margin-top: var(--sp-2); }
+.rn-tl { position: relative; margin: 0; padding: 0; list-style: none; }
+.rn-tl::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 52px; width: 1px; background: var(--line); }
+.rn-turn { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 24px; padding: 10px 0; }
+.rn-turn::before { content: ""; position: absolute; top: 16px; left: 49px; width: 7px; height: 7px; border: 1.5px solid var(--ghost); border-radius: 50%; background: var(--bg); }
+.rn-tl-t { padding-top: 2px; color: var(--muted); font-size: var(--fs-sm); text-align: right; }
+.rn-tl-b { min-width: 0; }
+.rn-tl-figs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; color: var(--muted); font-size: var(--fs-sm); }
+.rn-tl-figs b { color: var(--ink); font-weight: 450; }
+.rn-tl-figs .cchip { margin: 0; }
+.rn-ans2 { display: grid; gap: 6px; margin-top: 8px; }
+.rn-qa2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: var(--fs-sm); }
+.rn-q { color: var(--muted); }
+.rn-a { font-weight: 550; }
+.rn-why2 { flex-basis: 100%; color: var(--muted); }
+.rn-qa2 .cchip { margin: 0; }
+
+/* ---------- Routines ---------- */
+/* Why a routine needs a look, under its state (on a phone under its name), and what to do about it. */
+
+/* ---------- Context: its page (web/context.mjs) ---------- */
+.cx { max-width: 1080px; }
+.cx-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; margin-bottom: 32px; }
+.cx-n { margin: 0; color: var(--strong); font-size: var(--fs-3xl); font-weight: 300; line-height: 1.15; letter-spacing: -.03em; }
+.cx-n small { margin-left: .15em; color: var(--muted); font-size: var(--fs-lg); font-weight: 400; letter-spacing: 0; }
+.cx-w { margin: 10px 0 0; color: var(--muted); } .cx-w b { color: var(--strong); font-weight: 500; }
+.cx-dot { display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--k); }
+.cx .wb-page { --h: 260px; } .cx .wb-h h3 { display: none; }
+.cx-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; padding: 0; color: var(--muted); font-size: var(--fs-sm); list-style: none; }
+.cx-moves { margin-top: 40px; } .cx-moves h2 { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+.cx-moves ul { margin: 0; padding: 0; list-style: none; }
+.cx-moves li { display: grid; grid-template-columns: 72px auto minmax(0, 1fr) auto 120px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); }
+.cx-moves b { color: var(--strong); font-weight: 500; } .cx-day, .cx-ba { color: var(--muted); } .cx-ba { text-align: right; }
+.cx-who { overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; } .cx-who small { color: var(--muted); }
+.cx-all { margin-top: 40px; } .cx-all summary { width: fit-content; color: var(--muted); font-size: var(--fs-sm); cursor: pointer; } .cx-all summary:hover { color: var(--ink); }
+.cx-all summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 3px; }
+.cx-tbl { width: 100%; margin-top: 12px; border-collapse: collapse; }
+.cx-tbl :is(th, td) { padding: 9px 0 9px 20px; border-top: 1px solid var(--line); font-weight: 400; text-align: left; white-space: nowrap; }
+.cx-tbl thead th { border: 0; color: var(--muted); font-size: var(--fs-sm); } .cx-tbl .r { text-align: right; } .cx-tbl .cx-k { color: var(--muted); }
+.cx-tbl tr > :first-child { width: 100%; max-width: 0; padding-left: 0; overflow: hidden; text-overflow: ellipsis; }
+.cx-tbl .off { color: var(--faint); } .cx-tbl .off .cx-dot { background: none; box-shadow: inset 0 0 0 1.25px var(--off); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 900px) {
+  .rn-used { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+}
+@media (max-width: 640px) {
+  .lq-filters #rn-q { width: 100%; }
+  /* The log keeps when, what and cost on a phone; who, active time and the open button fold away. */
+  .rn-tbl2 th:nth-child(2), .rn-tbl2 td.rn-whoc, .rn-tbl2 th:nth-child(4), .rn-tbl2 td.rn-act, .rn-tbl2 th:nth-child(7), .rn-tbl2 td.rn-open { display: none; }
+  /* The foundation folds a list's 3rd and 4th columns on a phone: here they are what and the figures, so they stay. */
+  .tbl.rows.rn-tbl2 th:nth-child(3), .tbl.rows.rn-tbl2 td.rn-what { display: table-cell; }
+  .rn-cost { width: auto; }
+  .rn-what { width: 100%; max-width: 52vw; }
+  .rn-what-l { flex-direction: column; gap: 1px; }
+  .no-who .rn-what-l { flex-flow: row wrap; gap: 1px 8px; }
+  .rn-tbl2 td, .rn-tbl2.rows td { padding-left: 10px; padding-right: 10px; }
+  .rn-tbl2 tr.rn-day td { padding-left: 10px; }
+}
+@media (max-width: 640px) { .lq-filters:has(.rn-show) #rn-q { flex: 1; width: 0; } .rn-show { order: 1; height: 40px; } .rn-show ~ *, .lq-filters:has(.rn-show) > .fbar { order: 2; flex-basis: 100%; } .lq-filters:has(.rn-show) > .fbar { margin-left: -8px; } }
+@media (max-width: 640px) {
+  .cx-top { flex-direction: column; margin-bottom: 20px; } .cx .wb-page { --h: 150px; } .cx-top .btn { min-height: 44px; }
+  .cx-moves li { grid-template-columns: 56px auto minmax(0, 1fr) auto; } .cx-ba, .cx-tbl .cx-k { display: none; } .cx-tbl :is(th, td) { padding-left: 14px; }
+}

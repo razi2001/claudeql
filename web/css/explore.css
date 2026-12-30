@@ -1,0 +1,50 @@
+/* The page of one thing (web/explore.mjs thingPage): how much and what moved it, its weeks across the page, then what is in it beside its latest
+   sessions and what agents said. */
+.k-routine { --k: var(--k-routine, var(--c5)); } .k-model { --k: var(--k-model, var(--c6)); } .k-person { --k: var(--k-person, var(--c4)); }
+.gp-thing { container-type: inline-size; }
+.xi { display: grid; gap: 32px; }
+.xi > *, .xi-cols > *, .xi-side > * { min-width: 0; }
+
+/* the sum, the change, the cause: one block, as in the note */
+.xi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; }
+.xi-sum { min-width: 0; } .xi-sum p { margin: 0; }
+.xi-n { color: var(--strong); font-size: var(--fs-3xl); font-weight: 300; line-height: 1.15; letter-spacing: -.03em; } .xi-n small { margin-left: .15em; color: var(--muted); font-size: var(--fs-lg); font-weight: 400; letter-spacing: 0; }
+.xi-w { min-height: 20px; color: var(--muted); font-size: var(--fs-md); line-height: 20px; } .xi-w b { margin-right: 4px; color: var(--strong); font-weight: 500; }
+.xi-sum .xi-c { margin-top: 10px; color: var(--ink); font-size: var(--fs-md); line-height: 20px; } .xi-c b { color: var(--strong); font-weight: 500; }
+.xi-c a { color: inherit; text-decoration: none; } .xi-c a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.xi-top:has(+ .xi-weeks) .xi-sum:not(:has(.xi-c)) { padding-bottom: 30px; } /* the room of the cause: in a week that has none the weeks stay where they are */
+.xi-sum .xi-f { margin-top: 4px; color: var(--muted); font-size: var(--fs-md); line-height: 20px; }
+.xi-acts { display: flex; flex: none; align-items: center; gap: 4px; } .xi-more { width: 32px; padding: 0; }
+
+.xi-chart > h2 { margin: 0 0 8px; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; line-height: 20px; }
+.xi-none { margin: 0; font-size: var(--fs-base); }
+
+.xi-cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .xi-cols.one { grid-template-columns: minmax(0, 1fr); }
+.xi-side { display: grid; gap: 32px; }
+/* which list: words in a row, the open one on grey; they stand over the names of the list */
+.xi-tabs { display: flex; gap: 2px; margin: 0 0 8px -10px; overflow-x: auto; scrollbar-width: none; } .xi-tabs::-webkit-scrollbar { display: none; }
+.xi-tabs button { flex: none; height: 30px; padding: 0 10px; border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font: 400 var(--fs-md) var(--sans); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-1) linear; }
+.xi-tabs button:hover { background: var(--hover); color: var(--ink); } .xi-tabs button[aria-selected="true"] { background: var(--press); color: var(--ink); } .xi-tabs button:focus-visible { outline-offset: -2px; } .xi-tabs .num { margin-left: 7px; color: var(--muted); }
+.xi-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; margin-bottom: 8px; } .xi-h h2 { margin: 0; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+.xi-all { padding: 0; border: 0; border-radius: 3px; background: none; color: var(--acc-ink); font: 400 var(--fs-sm) var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; } .xi-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+.xi-runs, .xi-said ul { display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; } :is(.xi-runs, .xi-said ul) > li { border-bottom: 1px solid var(--line); }
+.xi-run, .xi-said-a { display: grid; align-content: center; min-height: 57px; margin: 0 -8px; padding: 8px; border-radius: var(--r-s); color: var(--ink); text-decoration: none; transition: background-color var(--dur-1) linear; }
+.xi-run { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+@media (hover: hover) { :is(a.xi-run, a.xi-said-a):hover { background: var(--hover); text-decoration: none; transition: none; } } :is(a.xi-run, a.xi-said-a):active { background: var(--press); transition: none; }
+.xi-run-n { overflow: hidden; font-size: var(--fs-md); line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.xi-run-n small, .xi-run-v small, .xi-said-a small { display: block; overflow: hidden; color: var(--muted); font-size: var(--fs-sm); font-weight: 400; line-height: 17px; text-overflow: ellipsis; }
+.xi-run-v { color: var(--strong); font-size: var(--fs-md); text-align: right; }
+.xi-said-t { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: var(--fs-md); line-height: 20px; }
+
+/* an MCP server known only by its id is named here */
+.ex-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 16px; border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ex-name > div { flex: 1 1 260px; min-width: 0; } .ex-name p { margin: 2px 0 0; font-size: var(--fs-sm); } .ex-name input { width: 200px; }
+
+@container (max-width: 860px) { .xi-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .xi { gap: 24px; } .xi-n { font-size: 1.875rem; line-height: 38px; } .xi-w, .xi-sum .xi-c, .xi-sum .xi-f { font-size: var(--fs-base); }
+  .xi-top { position: relative; } .xi-acts { position: absolute; top: 0; right: 0; } /* beside the sum: the cause under it has the whole width, and the room of two lines */
+  .xi-top:has(+ .xi-weeks) .xi-sum:is(*, :not(:has(.xi-c))) { min-height: 108px; padding-bottom: 0; } .xi-top:has(+ .xi-weeks) .xi-sum:has(.xi-f) { min-height: 132px; }
+  .xi-acts .btn { min-height: 44px; } .xi-more { width: 44px; } .xi-tabs { margin: 0 -16px 4px; padding: 0 6px; } .xi-tabs button { height: 44px; } .xi-all { padding: 12px 0; }
+  .ex-name input { flex: 1; width: auto; min-height: 44px; }
+}

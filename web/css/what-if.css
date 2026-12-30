@@ -1,0 +1,49 @@
+/* "What if Claude cost twice as much?" (web/what-if-page.mjs): the question in the note, and its sign over the graph. */
+
+/* what one pays today, and the two prices: the same list on both sides */
+.wx-l { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; min-height: 1.25rem; } .wx-l .wx-o { margin-left: auto; }
+
+/* what one would cut */
+.nt .wx-s { margin-top: 28px; } .wx-s h3 { margin: 0 0 4px; color: var(--strong); font-size: var(--fs-base); font-weight: 550; }
+.wx-r { position: relative; margin: 0 -8px; border-radius: var(--r-s); } .wx-r.lit { background: var(--hover); } .wx-r:empty { height: calc(2.5rem + 20px); }
+@media (hover: hover) { .wx-r:not(:empty):hover { background: var(--hover); } }
+.wx-r + .wx-r::before { content: ''; position: absolute; inset: 0 8px auto 38px; height: 1px; background: var(--line); }
+.wx-r label { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 8px; line-height: 1.25rem; cursor: pointer; }
+.wx-r input { display: grid; place-content: center; appearance: none; box-sizing: border-box; width: 18px; min-width: 0; height: 18px; margin: 1px 0; padding: 0; border: 1.5px solid var(--line-3); border-radius: 5px; background: none; cursor: pointer; } .wx-r label:hover input:not(:checked) { border-color: var(--acc); }
+.wx-r input::before { content: ''; width: 5px; height: 9px; margin-top: -2px; border: solid var(--on-acc); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); opacity: 0; } .wx-r input:checked { border-color: var(--acc-solid); background: var(--acc-solid); } .wx-r input:checked::before { opacity: 1; }
+.wx-r input:focus:not(:focus-visible) { box-shadow: none; } .wx-r input:focus:not(:focus-visible, :checked) { border-color: var(--line-3); } /* a finger or a mouse leaves no ring */
+.wx-r input:focus-visible { outline-offset: 2px; } .nt .wx-o button:focus-visible { border-radius: 2px; outline-offset: 3px; }
+.wx-t { overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; } .wx-v { color: var(--strong); text-align: right; white-space: nowrap; }
+.wx-t:has(span) { display: flex; gap: .28em; } .wx-t span:first-child { overflow: hidden; text-overflow: ellipsis; } .wx-t span + span { flex: none; }
+.wx-w { grid-column: 2 / -1; color: var(--muted); font-size: var(--fs-sm); }
+.wx-r.on .wx-t { color: var(--muted); }
+/* two words, the one that holds underlined: a routine that runs often stops, or runs once a day. Under its name, as high as the reason that stood there */
+.wx-o { display: inline-flex; gap: 14px; font-size: var(--fs-sm); }
+.wx-r:has(.wx-b) label { padding-bottom: 0; } .wx-r:has(.wx-w) .wx-b { margin-top: 2px; }
+.wx-b { display: flex; justify-content: space-between; gap: 12px; padding: 0 8px 10px 38px; line-height: 1.25rem; }
+.wx-o button { height: 1.25rem; padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; line-height: 1.25rem; cursor: pointer; } .wx-o button:hover { color: var(--ink); } .wx-o [aria-pressed="true"] { color: var(--ink); box-shadow: 0 1.5px var(--acc); }
+.nt .wx-h { margin-top: 16px; color: var(--faint); font-size: var(--fs-sm); line-height: 1.25rem; } .nt .wx-s .wx-h { margin-top: 6px; } .wx-again { margin-top: 10px; }
+/* where that leads: at the foot, while one scrolls through the rest */
+.nt .wx-f { flex-wrap: nowrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); color: var(--muted); } .wx-f b { color: var(--strong); font-weight: 550; } .wx-f p > span { white-space: nowrap; } .wx-f .btn { flex: none; min-width: 4.75rem; }
+.nt .wx-f:has(.cq-btn) { flex-wrap: wrap; justify-content: flex-start; } .wx-f:has(.cq-btn) p { flex: 1 0 100%; } .wx-f .cq-btn { height: auto; min-height: 36px; } /* with a way to do it: the sum has a row of its own */
+
+/* these are not today's prices: over the graph, wherever amounts show */
+.wx-sign { display: inline-flex; flex: none; align-items: center; height: 28px; margin-right: 2px; padding-left: 10px; border-radius: var(--r-s); background: var(--acc-soft); color: var(--acc-ink); white-space: nowrap; } .wx-sign > a:not(.wx-x):hover { text-decoration: underline; text-underline-offset: 3px; }
+.wx-x { position: relative; display: grid; place-items: center; width: 26px; height: 28px; border-radius: var(--r-s); } .wx-x:hover { background: var(--acc-soft); } .wx-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.wx-short { display: none; }
+@container middle (max-width: 480px) { .wx-long { display: none; } .wx-short { display: inline; } }
+@container middle (min-width: 561px) and (max-width: 640px) { a > .wx-long { display: none; } a > .wx-short { display: inline; } } /* there the way to a thing needs the room (frame.css) */
+@container middle (max-width: 340px) { .lq-bar:has(.wx-sign) h1 { clip-path: inset(50%); } } /* the note says where one is */
+
+@media (max-width: 900px) {
+  .nt .wx-s { margin-top: 14px; }
+  .nt .wx-f { position: sticky; bottom: 0; margin-top: 12px; padding: 8px 16px 12px; }
+  #note:has(.wx-f) { scroll-padding-bottom: 76px; } #note:has(.wx-f .cq-btn) { scroll-padding-bottom: 124px; } .wx-f .cq-btn { min-height: 44px; } /* a line that gets the focus, or that a finger has just pressed, is not under the foot */
+}
+/* a finger: every line is a little higher, and what is small to the eye takes a touch in 44px */
+@media (max-width: 900px), (pointer: coarse) {
+  .wx-r label, .wx-b { padding-bottom: 14px; } .wx-r:empty { height: calc(2.5rem + 24px); }
+  :is(.wx-o button, .wx-sign > a) { position: relative; } :is(.wx-o button, .wx-sign > a)::before { content: ''; position: absolute; inset: -12px 0; }
+  .wx-o button::before { inset: -10px -7px -14px; } .wx-b button:first-child::before { left: -38px; } .wx-sign > a::before { inset: -8px 0; } .wx-sign > .wx-x::before { inset: -8px -6px -8px -8px; }
+}
+@media (forced-colors: active) { .wx-r input { appearance: auto; } .wx-r input::before { content: none; } .wx-sign, .wx-o [aria-pressed="true"] { outline: 1px solid Highlight; } }

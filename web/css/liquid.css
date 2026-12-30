@@ -1,0 +1,53 @@
+/* Parts the pages share (classes start with .lq-): a part of a page, dialogs, and room for a finger. The bar, the lenses and the Claude line
+   are in frame.css. */
+
+/* the colour of the kind a card shows */
+.lq-t-project { --k: var(--k-project); }
+.lq-t-c1 { --k: var(--c1); } .lq-t-c2 { --k: var(--c2); } .lq-t-c3 { --k: var(--c3); } .lq-t-c4 { --k: var(--c4); } .lq-t-c5 { --k: var(--c5); } .lq-t-c6 { --k: var(--c6); } .lq-t-c-other { --k: var(--c-other); } .lq-t-good { --k: var(--good); } .lq-t-bad { --k: var(--bad); }
+
+/* The bar of a page and the lenses: css/frame.css. What one jumps to stops under the bar, not behind it. */
+.content { scroll-padding-top: calc(var(--bar-h) + 12px); scroll-padding-bottom: 40px; } /* nor in the fade over the Claude line */
+.lq-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 20px; } .lq-filters > .fbar { gap: 4px; } .lq-filters > .fbar:first-child { margin-left: -8px; }
+
+/* ---------- a part of a page: it stands on the page itself, parted by a hairline ---------- */
+.lq-card { position: relative; min-width: 0; padding: 20px 0; border: 0; border-top: 1px solid var(--line); background: none; }
+.lq-tools .open-btn { height: 32px; padding: 0 10px; border-radius: var(--r); }
+.lq-dialog { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); padding: 20px; border: 0; border-radius: var(--r-l); background: var(--raise); color: var(--ink); box-shadow: var(--shadow-lg); overflow: auto; }
+.lq-dialog::backdrop { background: var(--scrim); }
+.lq-dialog-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; } .lq-dialog-h h2 { margin: 0; color: var(--ink); font-size: var(--fs-lg, 17px); font-weight: 600; }
+.lq-note { display: grid; justify-items: center; gap: 10px; max-width: 340px; padding: 24px; text-align: center; } .lq-note b { font-size: var(--fs-md); } .lq-note p { margin: 0; color: var(--muted); } .lq-note-a { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* a chart beside the other figures; bare: the figures alone, side by side */
+.lq-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); gap: 40px; margin-bottom: 28px; } .lq-top.bare { grid-template-columns: minmax(0, 1fr); }
+.lq-top-k { display: grid; align-content: start; gap: 20px 32px; } .lq-top.bare .lq-top-k { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lq-top > :first-child { margin: 0; } .lq-top > :is(.card, .wcard) { padding: 0; border: 0; }
+
+@media (max-width: 900px) { .lq-top { grid-template-columns: minmax(0, 1fr); } .lq-top-k { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lq-head ~ .kpis.three > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* A finger needs room: controls grow to 40px, and what stays small to the eye takes touches in 44px around it. */
+@media (max-width: 640px), (pointer: coarse) {
+  main:has(> .lq-head) :is(.fb-btn, .btn, .cq-btn, .open-btn, .pp-seg-i, input:not([type=checkbox], [type=radio], .title-in), select) { min-height: 40px; }
+  main:has(> .lq-head) :is(.ltab, .seg button) { min-height: 36px; } main:has(> .lq-head) :is(.move.camp, .emoji-btn, .title-in, .pp-idx a) { min-height: 40px; }
+  main:has(> .lq-head) :is(.fb-btn, .btn:not(.cq-btn), .stale-pill, .seg button) { position: relative; }
+  main:has(> .lq-head) :is(.fb-btn, .btn:not(.cq-btn), .stale-pill, .seg button)::after { content: ''; position: absolute; inset: -3px 0; }
+  main:has(> .lq-head) .stale-pill::after { inset: -9px 0; }
+  /* links that are a line of text: the space around them is theirs too, and nothing moves */
+  main:has(> .lq-head) :is(.cc-link:not(.cc-a-x), a.ul, .rn-skill, a.grow.ellipsis) { padding-block: 10px; margin-block: -10px; }
+  main:has(> .lq-head) :is(.cc-ql, .rk-more, .rt-more) > summary { position: relative; }
+  main:has(> .lq-head) :is(.cc-ql, .rk-more, .rt-more) > summary::before { content: ''; position: absolute; inset: -8px 0; }
+}
+
+/* On a touch screen: a field under 16px makes iPhone zoom the page in, and it stays so. Every other control takes a touch in
+   44px; where the look stays small an invisible box around it takes it. */
+@media (pointer: coarse) {
+  :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea) { font-size: 1rem !important; }
+  :is(.fb-opt, .pop button, .pop a, .dl-pop a, .dl-pop button, .pp-ask-c) { min-height: 44px; }
+  dialog:is(.ask, .lq-dialog) :is(.ask-actions, .vw-dlg-f) .btn { min-height: 44px; }
+  .emoji-pop button { min-width: 44px; justify-content: center; } .xi-acts :is(.btn, .cq-btn) { min-height: 44px; }
+  .ltabs .ltab { height: 44px; } .lq-path li a { padding-block: 10px; } /* their boxes cut what stands out of them */
+  :is(.rt-sort, .icon-btn, .onb-tip-x, .pp-idx a, .xi-all) { position: relative; }
+  :is(.rt-sort, .icon-btn, .onb-tip-x, .pp-idx a, .xi-all)::before { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; min-width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  :is(.rt-sort, .xi-side .link)::before { min-width: 0; }
+}
+
+@media (forced-colors: active) { :is(.ltab, .seg button, .theme-sw button, .pp-seg-i, .pp-idx a, .vs button):is(.on, [aria-current], [aria-selected="true"], [aria-pressed="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } }

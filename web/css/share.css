@@ -1,0 +1,36 @@
+/* The window of the picture people post (web/share-window.mjs): the picture, and beside it what one can choose. The picture itself is drawn on a
+   canvas by the painter of the graph (web/share-draw.mjs), so nothing here gives it its look. Loaded with the first press on Share. */
+dialog.shr { width: min(1080px, calc(100vw - 48px)); max-width: none; height: min(600px, calc(100dvh - 48px)); max-height: none; padding: 0; border: 0; border-radius: var(--r-l); overflow: hidden; background: var(--raise); box-shadow: var(--shadow-lg); }
+dialog.shr[open] { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 280px; }
+.shr-pic { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-width: 0; min-height: 0; padding: 32px; background: var(--panel); }
+.shr-pic img { display: block; width: auto; max-width: 100%; height: auto; max-height: 100%; border-radius: var(--r); } .shr-pic img[hidden] { display: none; }
+.shr-ink { position: absolute; width: 0; height: 0; pointer-events: none; forced-color-adjust: none; } /* only its colours are read: the app's own, also where the system has a contrast theme */
+.shr-say { position: absolute; display: grid; justify-items: center; gap: 6px; max-width: 320px; padding: 0 16px; color: var(--muted); text-align: center; } .shr-say p { margin: 0; } .shr-say b { color: var(--strong); font-size: var(--fs-md); font-weight: 600; } .shr-say .btn { margin-top: 10px; }
+
+.shr-side { position: relative; display: flex; flex-direction: column; gap: 20px; min-height: 0; padding: 18px 20px 16px; border-left: 1px solid var(--line); overflow-y: auto; }
+.shr-side h2 { margin: 0; color: var(--strong); font-size: var(--fs-md); font-weight: 600; } .shr-x { position: absolute; top: 14px; right: 14px; }
+.shr-set { display: grid; gap: 1px; margin: 0 -8px; } .shr-set .seg { margin-bottom: 12px; } .shr-set .seg button { flex: 1; }
+.shr-set label { display: flex; align-items: center; justify-content: space-between; min-height: 34px; padding: 0 8px; border-radius: var(--r-s); cursor: pointer; } .shr-set label:hover { background: var(--hover); }
+.shr-more { margin: 8px 8px 0; color: var(--muted); font-size: var(--fs-sm); }
+.shr-do { display: grid; gap: 8px; margin-top: auto; } .shr-do .btn { height: 32px; }
+.shr-note, .shr-bad { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-sm); text-align: center; } .shr-bad { margin: 0; color: var(--bad); } .shr-bad:empty { display: none; }
+
+/* Until there is a picture, the window is one calm surface with a line in the middle. */
+.shr[data-state="ready"] .shr-say, .shr:not([data-state="ready"]) :is(.shr-set, .shr-do, h2) { display: none; }
+.shr:not([data-state="ready"]) .shr-pic { grid-area: 1 / 1 / 2 / 3; } .shr:not([data-state="ready"]) .shr-side { grid-area: 1 / 2; border: 0; pointer-events: none; } .shr:not([data-state="ready"]) .shr-x { pointer-events: auto; }
+.shr[data-state="wait"] .shr-say { opacity: 0; animation: fade-in .2s .3s forwards; } /* not when it is quick */
+
+/* On a phone: the picture, under it what one can choose, and the buttons at the foot. */
+@media (max-width: 860px) {
+  dialog.shr { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; }
+  dialog.shr[open] { display: flex; flex-direction: column; overflow-y: auto; }
+  .shr-pic { flex: 1 0 280px; padding: 60px 16px 12px; }
+  .shr-side { position: static; flex: none; gap: 12px; overflow: visible; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border: 0; }
+  .shr-side h2 { position: absolute; top: 18px; left: 16px; } .shr-x { top: 10px; right: 8px; }
+  .shr:not([data-state="ready"]) .shr-side { padding: 0; }
+  .shr-do { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shr-do :is(p, .btn:only-of-type) { grid-column: 1 / -1; }
+}
+/* A finger: rows and buttons of 44px. */
+@media (max-width: 860px), (pointer: coarse) { .shr-set label { min-height: 44px; } .shr-do .btn { height: 44px; } .shr-set .seg button { height: 40px; } .shr-x { width: 40px; height: 40px; } }
+@media (max-width: 860px) and (max-height: 480px) { .shr-pic { flex: none; height: 86dvh; } }
+@media (prefers-reduced-motion: reduce) { .shr[data-state="wait"] .shr-say { opacity: 1; animation: none; } }
