@@ -1,0 +1,46 @@
+/* The live demo (story.mjs): the app as it is, one sentence in the place of the Claude line, and the dark it opens in. */
+.demo #ask > .askl-in:not(.dm), .demo #setup-slot, .demo .sd-f { display: none; }
+
+/* ---------- the line ---------- */
+.dm { container-type: inline-size; width: min(720px, 100%); }
+.dm .askl-line { height: auto; min-height: 44px; padding: 5px 6px 5px 14px; gap: 14px; }
+.dm .askl-line:hover { border-color: var(--line-2); }
+.dm p { flex: 1; min-width: 0; margin: 0; color: var(--ink); line-height: 1.4; text-wrap: balance; text-wrap: pretty; } /* Firefox and older Safari know only the first */
+.dm p:has(q) { text-wrap: wrap; } /* being typed: balanced, every letter would move the lines */
+.dm p b { color: var(--muted); font-weight: inherit; }
+.dm q { quotes: none; color: var(--strong); } .dm q::after { content: ''; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; background: var(--acc); vertical-align: -.16em; }
+.dm .askl-line > span { display: flex; flex: none; gap: 6px; }
+.dm .askl-line > span:empty { display: none; }
+.dm .btn { height: 32px; } .dm .btn.dm-on { background: var(--acc-solid-hover); transform: scale(.96); }
+/* where the sentence and the buttons have no room beside each other: one height for every step, so the graph above it stays where it is */
+@container (max-width: 500px) {
+  .dm .askl-line { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; min-height: 7rem; padding: 12px; }
+  .dm.dm-small .askl-line { gap: 8px; min-height: 0; padding: 10px; }
+  .dm p { flex: none; }
+  .dm .askl-line > span { flex-wrap: wrap; }
+  .dm .askl-line > span > .btn { flex: 1; justify-content: center; padding-inline: 8px; }
+  /* over the other places it only stands by: its two short sentences beside the one button */
+  .dm.dm-small .askl-line:not(:has(.btn + .btn)) { flex-direction: row; align-items: center; padding: 6px 6px 6px 14px; }
+  .dm-small .askl-line:not(:has(.btn + .btn)) p { flex: 1; } .dm-small .askl-line:not(:has(.btn + .btn)) .btn { padding-inline: 14px; }
+}
+@media (max-width: 900px) {
+  .dm p { font-size: var(--fs-md); }
+  .dm .btn { height: 40px; }
+}
+/* a phone on its side has no height to give: there the line is as high as its words */
+@media (max-width: 900px) and (min-height: 480px) { .dm .askl-line { min-height: 7.375rem; } .dm.dm-small .askl-line { min-height: 0; } }
+
+/* ---------- the dark it opens in ---------- */
+.dm-open { display: none; }
+:is(.dm-dark, .dm-lit) .dm-open { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px; text-align: center; pointer-events: none; }
+.dm-open h1 { margin: 0; color: var(--strong); font-size: clamp(1.25rem, 6.5vw, 2.75rem); font-weight: 600; letter-spacing: -.022em; line-height: 1.18; }
+.dm-open h1 span { display: block; white-space: nowrap; } .dm-open h1 span:last-child { margin-top: .5em; color: var(--muted); font-size: .5em; font-weight: 400; letter-spacing: 0; }
+.dm-dark body { --bg: light-dark(#eef0f4, #17171a); background: var(--bg); } /* the ground of the graph (css/graph.css), before it is there */
+.dm-dark .boot { visibility: hidden; }
+.demo :is(#side, #note, #ask, .content) { transition: opacity .5s, transform .18s; }
+.demo .stage canvas:first-of-type { transition: opacity .7s; }
+.dm-dark :is(#side, #note, #ask, .content, #menu) { opacity: 0; }
+.dm-dark .stage { pointer-events: none; } /* a tap puts the lights on, and opens nothing one has not seen yet */
+/* what lies under the question gives way to it */
+.dm-dark .stage canvas:first-of-type { opacity: .17; mask-image: radial-gradient(ellipse min(46vw, 420px) 150px at 50% 50%, transparent 58%, #000); }
+@media (prefers-reduced-motion: reduce) { .demo :is(#side, #note, #ask, .content), .demo .stage canvas:first-of-type { transition: none; } }
