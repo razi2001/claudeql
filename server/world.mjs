@@ -3,7 +3,7 @@
 // Nothing is capped and nothing is left out, so what the screen adds up is what the total says: the projects, the models and
 // the people each add up to the cost of the workspace, and inside a project its models and its people add up to the project.
 // Skills and routines do not (a session may run none, and a skill may run inside another), and MCP servers count calls.
-import { costSqlOf, isPriced } from './prices.mjs';
+import { costSqlOf, isPriced, priceOf } from './prices.mjs';
 import { costRows } from './cost.mjs';
 import { routinesReport, NEEDS_LOOK } from './routines.mjs';
 import { sessionsTwice } from './runs.mjs';
@@ -60,11 +60,12 @@ export const comparable = (db, ws, prev, now = null) => {
  * - totals: { cost, errors, answers, minutes, sessions, people }, each { now, before }, and unpriced: the models without a known price,
  *   which the cost leaves out;
  * - projects: the names of the projects, in the order `in` counts them;
- * - things: [{ kind, name, label?, uid?, byItself?, unit, now, before, more?, errors?, answers?, alert?, state?, in }]
+ * - things: [{ kind, name, label?, uid?, byItself?, price?, unit, now, before, more?, errors?, answers?, alert?, state?, in }]
  *   kind: project | skill | server | model | routine | person | theme. unit: usd, calls (servers) or answers (themes).
  *   errors: failed tool calls { now, before }: of a project from its days, of a skill or a routine from its recorded runs;
  *   absent for a kind they are not counted for. priced: false when its cost is 0 only because its models have no known price, with
  *   tokens: { now, before }, what those models used. answers: what agents answered { now, before }.
+ *   price: of a model on the price list, { input, output }, in dollars per million tokens.
  *   more: { <what>: { now, before } }, the other figures of its kind (MORE). Sessions are each counted once, so those of the projects
  *   can add up to more than the total: a session can work in two.
  *   byItself: of a person, what their routines cost: { now, before, top: { name, now } | null }, top the largest of them.
@@ -410,6 +411,10 @@ export function worldData(db, ws, days, { today = Date.now(), zone = 0, name = '
     const n = untold.get(`${t.kind}:${t.name}`);
     return n && !t.v[0]?.[0] && (n[0] || !t.v[0]?.[1]) ? { priced: false, tokens: pair(n) } : {};
   };
+  const listed = (t) => {
+    const p = t.kind === 'model' ? priceOf(t.name) : null;
+    return p ? { price: { input: p[1], output: p[2] } } : {};
+  };
   const out = [...things.values()]
     .map((t) => ({
       kind: t.kind,
@@ -422,6 +427,7 @@ export function worldData(db, ws, days, { today = Date.now(), zone = 0, name = '
       ...(t.freshIn ? { freshIn: Object.fromEntries(Object.entries(t.freshIn).map(([p, v]) => [p, v.map(r4)])) } : {}),
       ...(since.has(t) ? { since: since.get(t) } : {}),
       ...silent(t),
+      ...listed(t),
       ...(MORE[t.kind] ? { more: Object.fromEntries(MORE[t.kind].map((k, i) => [k, pair(t.v[6 + 2 * i])])) } : {}),
       ...(COUNTS_ERRORS.has(t.kind) ? { errors: pair(t.v[2]) } : {}),
       ...(t.kind === 'model' || t.kind === 'routine' ? {} : { answers: pair(t.v[4]) }),

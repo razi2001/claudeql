@@ -236,6 +236,16 @@ test('the server: failed calls, answers, states, and nothing of another workspac
   assert.ok(!JSON.stringify(w.things).includes('Eve'));
 });
 
+test('the server: a model on the price list has its price, one that is not on it has none', () => {
+  const db = seed();
+  db.run("UPDATE usage_models SET model = 'glm-5' WHERE model = 'claude-opus-4-5'");
+  const w = indexWorld(worldData(db, 'w1', 7, { today: TODAY, name: 'Acme' }));
+  const of = (kind, name) => w.byKind[kind].find((t) => t.name === name);
+  assert.deepEqual(of('model', 'claude-sonnet-4-5').price, { input: 3, output: 15 });
+  assert.ok(of('model', 'glm-5') && !('price' in of('model', 'glm-5')), 'no price is not a price of 0');
+  assert.ok(!('price' in of('project', 'api')), 'only a model has one');
+});
+
 test('the server: what else a thing is counted in, each session once, and by project where it is known', () => {
   const w = load();
   const of = (kind, name) => w.byKind[kind].find((t) => t.name === name).more;

@@ -392,6 +392,19 @@ test('the work without a skill has its row by size, and what runs away says how 
   assert.deepEqual([runs(140, 4), runs(7, 4)], ['140, was 4', '7']);
 });
 
+test('a model says its list price, and says nothing where none is known', () => {
+  const listed = (o) => {
+    const things = [thing('project', 'checkout', { 0: [100, 80] }), thing('model', 'claude-x', { 0: [100, 80] }, o)];
+    const map = company({ data: { ...worldOf(), things } });
+    return rowsOf(note(map, 'usage/checkout/models/claude-x'), '');
+  };
+  assert.deepEqual(listed({ price: { input: 4, output: 20 } }), ['List price $4 in, $20 out for a million tokens']);
+  assert.deepEqual(listed({ price: { input: 0.1, output: 0.5 } }), [
+    'List price $0.10 in, $0.50 out for a million tokens',
+  ]);
+  assert.equal(listed({}), null);
+});
+
 test('what costs most in a project is what one can do something about, however little of it that is, never a model', () => {
   // As in a large company: eighty skills, of which none makes a tenth of the project.
   const things = [
