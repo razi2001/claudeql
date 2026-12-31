@@ -12,20 +12,21 @@ const readme = read('README.md');
 const pkg = JSON.parse(read('package.json'));
 const LINE = 'See what each Claude Code agent costs your team, and ask it what it did.';
 
-test('it opens with the name, the one line, what an agent is, three doors, the picture, what it shows, what its dollars are, a command to try it, and the film', () => {
-  const [name, line, agent, doors, picture, shows, dollars, tryIt, command, type, film] = readme.split(/\n\n/);
+test('it opens with the name, the one line, the ways in, the picture, what it shows, what its dollars are, and the film', () => {
+  const [name, line, ways, picture, shows, dollars, film] = readme.split(/\n\n/);
   assert.equal(name, '# ClaudeQL');
   assert.equal(line, `**${LINE}**`);
   assert.equal(pkg.description, LINE);
   assert.equal(JSON.parse(read('.claude-plugin/marketplace.json')).description, LINE);
-  // What an agent is comes before the picture: in it some start by themselves and people start the others, and strangers asked if those are agents too.
-  assert.match(agent, /\bAn agent is\b.*\bstarted by a person or a schedule\.$/);
-  // Each door says what it asks of you, and the second one that the server can be your own: whoever has to approve this looks for that first.
+  // The first way in is the one a team can use at once, and the server can be your own: whoever has to approve this looks for that.
   assert.deepEqual(
-    doors
-      .split('\n')
-      .map((d) => /^\[([^\]]+)\]\([^)]+\): (nothing to install|free, .*\[yours\]\(#host-it-yourself\)|.+, no account)(<br>)?$/.exec(d)?.[1]), // prettier-ignore
-    ['Live demo', 'Your team', 'Just you'],
+    [...ways.matchAll(/\[\**([^\]*]+)\**\]\(([^)]+)\)/g)].map((m) => [m[1], m[2]]),
+    [
+      ['Start free with your team', 'https://app.claudeql.com'],
+      ['Live demo', 'https://claudeql.com/demo'],
+      ['Host it yourself', '#host-it-yourself'],
+      ['Just you', '#just-you'],
+    ],
   );
   // A link at the start of the line, and GitHub empties the <picture>: everybody then gets the last file, the small light one. After <p> it does not.
   assert.match(
@@ -43,12 +44,38 @@ test('it opens with the name, the one line, what an agent is, three doors, the p
     /^Costs are \[estimated\]\(docs\/[^)]+\) at Anthropic's list prices\.<br>\n\*\*On a subscription\*\* you don't pay these dollars\. They show which agents use up your limits\.$/,
   );
   assert.match(read('docs/how-it-works.md'), /## Estimated or reported[\s\S]*list price/);
-  // Whoever likes the picture wants to see their own: one command, near the top, and what it asks of them.
-  assert.match(tryIt, /no account, nothing is sent:$/);
-  assert.match(command, /^```sh\nclaude plugin install claudeql --marketplace \S+\n```$/);
-  assert.match(type, /`\/claudeql` in a new session\.$/);
   // GitHub plays a film only from an address of its own, alone in its paragraph. The comment holds the place until there is one.
   assert.match(film, /^(<!-- film -->|https:\/\/github\.com\/user-attachments\/assets\/[\w-]+)$/);
+});
+
+test('its parts: what it does, the cloud first, then your own server, then alone, each with how to start', () => {
+  const parts = readme.split(/^## /m).slice(1);
+  assert.deepEqual(
+    parts.map((p) => p.split('\n')[0]),
+    [
+      'What it does',
+      'Cloud, for your team',
+      'Host it yourself',
+      'Just you',
+      'What your team sees',
+      'Questions',
+      'Contribute',
+    ],
+  );
+  const [does, cloud, own, alone] = parts;
+  // In the picture some agents start by themselves and people start the others, and strangers asked if those are agents too.
+  assert.match(does, /\bAn agent is\b.*\bstarted by a person or a schedule\./);
+  assert.match(cloud, /^Free today, no card/m);
+  assert.deepEqual(cloud.match(/^\d\. /gm), ['1. ', '2. ', '3. '], 'three steps');
+  assert.ok(
+    read('web/people.mjs').includes('Add people') && cloud.includes('**Add people**'),
+    'the button has that name',
+  );
+  assert.match(own, /npm start --prefix claudeql/);
+  assert.match(
+    alone,
+    /No account, nothing is sent:\n\n```sh\nclaude plugin install claudeql --marketplace \S+\n```\n\nThen type `\/claudeql` in a new session\./,
+  );
 });
 
 /** The anchors GitHub gives the headings of a page. */
@@ -158,7 +185,7 @@ test('what the agents answered is what the made-up company holds, and nothing mo
   const n = no.reduce((all, [, , , times]) => all + times, 0);
   const why = readme
     .split(/\n\n/)
-    .find((p) => p.includes('ClaudeQL also asks'))
+    .find((p) => p.includes('**Ask your agents**'))
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'); // the words as a visitor reads them, a link or not
   assert.match(why, new RegExp(`\\b${n} of ${take} say why they ran no tests:$`));
   const [, , words] = no.sort((a, b) => b[3] - a[3])[0]; // the reason most of them gave: the photo under it shows one saying it
@@ -190,6 +217,6 @@ test('it stays short', () => {
     .replace(/\]\([^)]*\)|<[^>]+>|&nbsp;|[#*`|\[\]·]|---/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length;
-  // 370 until it also had to say what connecting sends, which versions the plugin needs, and how to try it, near the top.
-  assert.ok(words <= 420, `${words} words`);
+  // 370 until it also had to say what connecting sends, which versions the plugin needs, and how a team starts, step by step.
+  assert.ok(words <= 440, `${words} words`);
 });

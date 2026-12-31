@@ -407,9 +407,9 @@ function pageOf(story, origin) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${more}">
   <meta property="og:image" content="${origin}/demo/card.png">
-  <meta property="og:url" content="${origin}/">
+  <meta property="og:url" content="${origin}/demo">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="${origin}/">
+  <link rel="canonical" href="${origin}/demo">
   <script src="/demo/first.js"></script>`;
   const files = `  <link rel="stylesheet" href="/demo/story.css">
   <script src="/demo/story.mjs" type="module"></script>
