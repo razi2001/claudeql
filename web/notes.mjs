@@ -761,7 +761,12 @@ function scopeOf(node, { g, s }) {
   }
   return out;
 }
-/** The rows of a routine and a skill: how often it ran and what one run cost. What its agents said, and once a day instead, come with moreOf(). */
+/** A price of the list: $4, $0.50. */
+const perMillion = (x) => `$${Number.isInteger(x) ? x : x.toFixed(2)}`;
+/**
+ * The rows of a routine and a skill: how often it ran and what one run cost. What its agents said, and once a day instead, come
+ * with moreOf(). Of a model: its list price, or its tokens where no price is known.
+ */
 function factsOf(node, v, ctx, spots, told) {
   const { state: s, thing: t } = v;
   if (v.first !== 'cost') return null;
@@ -769,6 +774,11 @@ function factsOf(node, v, ctx, spots, told) {
   if (node.kind === 'model' && v.total.priced === false) {
     const { now } = figureOf(t, 'cost', p, 'tokens');
     return { title: '', rows: [{ label: 'Tokens', text: fmt(now, 'tokens') }] };
+  }
+  if (node.kind === 'model' && t.price) {
+    const { input, output } = t.price;
+    const text = `${perMillion(input)} in, ${perMillion(output)} out for a million tokens`;
+    return { title: '', rows: [{ label: 'List price', text }] };
   }
   if (!['routine', 'skill'].includes(node.kind)) return null;
   const { now: runs, before: was } = figureOf(t, 'cost', p, node.kind === 'skill' ? 'uses' : 'runs');
