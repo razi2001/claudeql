@@ -166,3 +166,14 @@ body.onb .deck { left: 0; }
   .lq-opt.on, .lq-tools .btn.on, .ib[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; } .lq-opt[aria-disabled] { color: GrayText; }
   .askl-panel, .askl-chips { border: 1px solid CanvasText; } .askl-o[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+/* ---------- on paper: a page is whole, in the light colours, without the frame around it. The graph prints as it stands on the screen. ---------- */
+@media print {
+  :root:has(body:not(.graphed)) { --bg: var(--raise); color-scheme: light; }
+  :root:has(body:not(.graphed)), body:not(.graphed) { background: var(--bg); }
+  body:not(.graphed) :is(.layout, .deck, .content) { position: static; display: block; height: auto; margin: 0; overflow: visible; }
+  body:not(.graphed) :is(#side, #stage, #menu, #note, #ask, .toast, .lq-back, .wb-back, .lq-tools :is(.btn, .dl, svg)) { display: none; }
+  body:not(.graphed) .content > main:not(.fill) > .lq-head > .lq-bar { position: static; margin-inline: 0; padding: 0; }
+  body:not(.graphed) main :is(.wb, .tc) * { print-color-adjust: exact; } /* a bar is a background, and browsers leave those out */
+  .vw-c { break-inside: avoid; }
+}
