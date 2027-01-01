@@ -91,3 +91,15 @@ test('the address of a question still opens its answers: at its campaign, with t
 test('the bar of a page stays while it scrolls: its header is no box that takes it away', () => {
   assert.match(read('css/frame.css'), /main:not\(\.fill\) > \.lq-head \{ display: contents; \}/);
 });
+
+test('a page is printed whole and light: no box keeps the height of the window, and the graph is left as it is', () => {
+  const [, print] = read('css/frame.css').split('@media print {');
+  const rule = (selector) => print.split(/\r?\n/).find((line) => line.trim().startsWith(selector)) ?? '';
+  const boxes = rule('body:not(.graphed) :is(.layout, .deck, .content) {');
+  for (const said of ['position: static', 'height: auto', 'overflow: visible']) assert.ok(boxes.includes(said), said);
+  assert.match(rule(':root:has(body:not(.graphed)) {'), /color-scheme: light;/);
+  const gone = rule('body:not(.graphed) :is(#side');
+  assert.match(gone, /display: none;/);
+  for (const id of ['#side', '#stage', '#note', '#ask']) assert.ok(gone.includes(id), id);
+  assert.match(rule('body:not(.graphed) main :is(.wb, .tc) *'), /print-color-adjust: exact;/);
+});
