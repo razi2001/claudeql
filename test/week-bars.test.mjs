@@ -1,12 +1,23 @@
 // The weeks as bars (web/week-bars.mjs): what they hold, what gives way when it gets narrow, and where the keys lead. The rest of it needs a browser.
-import { test } from 'node:test';
+import { after, before, mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { giveWay, keyTo, weekBars } from '../web/week-bars.mjs';
 import { barSource, barWords, story } from '../web/story.mjs';
 import { stripTags } from '../web/compare.mjs';
 import { evolutionIn, thingTable } from '../web/rank.mjs';
 import { indexWorld } from '../web/world.mjs';
+import { setLastDay } from '../web/period.mjs';
 import { row, thing, worldOf, weeksOf, weekOf } from './small-story.mjs';
+
+// The made-up company stands on its own day, whenever this runs.
+before(() => {
+  mock.timers.enable({ apis: ['Date'], now: new Date(2026, 11, 25, 12) });
+  setLastDay('2026-12-25');
+});
+after(() => {
+  setLastDay('');
+  mock.timers.reset();
+});
 
 const usage = { id: 'usage', kind: 'region' };
 const tell = (node, o = {}) => story(node, { world: worldOf(), weeks: weeksOf(), ...o }).bars;
